@@ -1,4 +1,7 @@
 local ADDON, ns = ...
+local _tipTextLoaded = false
+local _rawTipText = [===[
+local ns = ...
 ns.TipText = {
 	["places a fishing rack that grants the ability to catch uncommon fish for # hr, provides fishing skill lures, and provides all of the benefits of a fish bowl"] = { ko = "낚시 선반을 설치합니다. {1}시간 동안 고급 물고기를 낚을 수 있고, 낚시 숙련도를 올려 주는 미끼를 제공하며, 물고기 그릇의 모든 효과를 받습니다.", zhCN = "放置一个钓鱼架，{1}小时内可以钓到优秀品质的鱼，提供提升钓鱼技能的鱼饵，并获得鱼碗的全部效果。", zhTW = "放置一個釣魚架，{1}小時內可以釣到優秀品質的魚，提供提升釣魚技能的魚餌，並獲得魚碗的全部效果。", ru = "Устанавливает рыболовную стойку: в течение {1} ч позволяет ловить необычную рыбу, даёт приманки для навыка рыбной ловли и все преимущества рыбной чаши." },
 	["requires a campfire nearby"] = { ko = "근처에 모닥불이 필요합니다.", zhCN = "需要附近有篝火。", zhTW = "需要附近有篝火。", ru = "Требуется костёр поблизости." },
@@ -388,3 +391,41 @@ ns.TipPatterns = {
 	{ "^increases your (.+) by (%d+)%%$", { ko = "%1 %2%% 증가", zhCN = "使你的%1提高%2%%", zhTW = "使你的%1提高%2%%", ru = "Увеличивает показатель «%1» на %2%%" } },
 	{ "^(.+), dealing (%d+)%% weapon damage$", { ko = "%1, 무기 피해의 %2%%를 줍니다", zhCN = "%1，造成%2%%的武器伤害", zhTW = "%1，造成%2%%的武器傷害", ru = "%1, нанося %2%% урона оружием" } },
 }
+]===]
+local tipText, tipNames, tipPatterns = {}, {}, {}
+local function loadTipText()
+    if _tipTextLoaded then return end
+    _tipTextLoaded = true
+    local src = _rawTipText
+    _rawTipText = nil
+    local tmp = {}
+    local fn = loadstring and src and loadstring(src, "BayzUI-Translator:TooltipText")
+    if fn then fn(tmp) end
+    setmetatable(tipText, nil)
+    setmetatable(tipNames, nil)
+    setmetatable(tipPatterns, nil)
+    if tmp.TipText then
+        for k, v in pairs(tmp.TipText) do tipText[k] = v end
+    end
+    if tmp.TipNames then
+        for k, v in pairs(tmp.TipNames) do tipNames[k] = v end
+    end
+    if tmp.TipPatterns then
+        for i = 1, #tmp.TipPatterns do tipPatterns[i] = tmp.TipPatterns[i] end
+    end
+end
+local function makeLazy(tbl)
+    return setmetatable(tbl, {
+        __index = function(self, k)
+            loadTipText()
+            return rawget(self, k)
+        end,
+        __newindex = function(self, k, v)
+            loadTipText()
+            rawset(self, k, v)
+        end,
+    })
+end
+ns.TipText = makeLazy(tipText)
+ns.TipNames = makeLazy(tipNames)
+ns.TipPatterns = makeLazy(tipPatterns)

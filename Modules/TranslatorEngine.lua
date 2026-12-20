@@ -13,19 +13,21 @@ end
 ns.IsSecret = TranslationEngine.hasSecret
 function TranslationEngine.safeString(v) return type(v) == "string" and not TranslationEngine.hasSecret(v) end
 
-local byte, char, floor = string.byte, string.char, math.floor
+local byte, char, floor, find, sub, gsub, tconcat = string.byte, string.char, math.floor, string.find, string.sub, string.gsub, table.concat
+local type, pairs, ipairs, tonumber, rawget, rawset, setmetatable = type, pairs, ipairs, tonumber, rawget, rawset, setmetatable
 
-function TranslationEngine.decodeUtf8Codepoint(s, i)
-    local themeColor = byte(s, i)
-    if not themeColor then return nil, i end
-    if themeColor < 0x80 then return themeColor, i + 1 end
+local function decodeUtf8(s, i)
+    local b1 = byte(s, i)
+    if not b1 then return nil, i end
+    if b1 < 0x80 then return b1, i + 1 end
     local c2Val, c3Val, c4Val = byte(s, i + 1) or 128, byte(s, i + 2) or 128, byte(s, i + 3) or 128
-    if themeColor < 0xE0 then return (themeColor % 32) * 64 + c2Val % 64, i + 2 end
-    if themeColor < 0xF0 then return (themeColor % 16) * 4096 + (c2Val % 64) * 64 + c3Val % 64, i + 3 end
-    return (themeColor % 8) * 262144 + (c2Val % 64) * 4096 + (c3Val % 64) * 64 + c4Val % 64, i + 4
+    if b1 < 0xE0 then return (b1 % 32) * 64 + c2Val % 64, i + 2 end
+    if b1 < 0xF0 then return (b1 % 16) * 4096 + (c2Val % 64) * 64 + c3Val % 64, i + 3 end
+    return (b1 % 8) * 262144 + (c2Val % 64) * 4096 + (c3Val % 64) * 64 + c4Val % 64, i + 4
 end
+TranslationEngine.decodeUtf8Codepoint = decodeUtf8
 
-function TranslationEngine.encodeUtf8Codepoint(cp)
+local function encodeUtf8(cp)
     if cp < 0x80 then return char(cp) end
     if cp < 0x800 then return char(0xC0 + floor(cp / 64), 0x80 + cp % 64) end
     if cp < 0x10000 then
@@ -33,118 +35,313 @@ function TranslationEngine.encodeUtf8Codepoint(cp)
     end
     return char(0xF0 + floor(cp / 262144), 0x80 + floor(cp / 4096) % 64, 0x80 + floor(cp / 64) % 64, 0x80 + cp % 64)
 end
+TranslationEngine.encodeUtf8Codepoint = encodeUtf8
 
-function TranslationEngine.normalizeFullwidthCodepoint(cp)
-    if cp >= 0xFF01 and cp <= 0xFF5E then cp = cp - 0xFEE0 end
-    if cp >= 65 and cp <= 90 then return cp + 32 end
+local function normalizeCp(cp)
+    if cp < 128 then
+        if cp >= 65 and cp <= 90 then return cp + 32 end
+        if cp == 96 then return 39 end
+        return cp
+    end
+    if cp >= 0xFF01 and cp <= 0xFF5E then
+        cp = cp - 0xFEE0
+        if cp >= 65 and cp <= 90 then return cp + 32 end
+        if cp == 96 then return 39 end
+        return cp
+    end
     if cp >= 0xC0 and cp <= 0xDE and cp ~= 0xD7 then return cp + 32 end
     if cp >= 0x0410 and cp <= 0x042F then return cp + 32 end
     if cp == 0x0401 or cp == 0x0451 then return 0x0435 end
     if cp == 0x3001 then return 44 end
     if cp == 0x3002 then return 46 end
-    if cp == 0x2019 or cp == 0x2018 or cp == 0x02BC or cp == 0x60 then return 39 end
+    if cp == 0x2019 or cp == 0x2018 or cp == 0x02BC then return 39 end
 
-    local t2s = ns.T2S and ns.T2S[cp]
-    if t2s then return t2s end
+    if (cp >= 0x3400 and cp <= 0x9FFF) or cp >= 0xF900 then
+        local t2s = ns.T2S and ns.T2S[cp]
+        if t2s then return t2s end
+    end
     return cp
 end
+TranslationEngine.normalizeFullwidthCodepoint = normalizeCp
 
-function TranslationEngine.hasHan(cp)
+local function hasHan(cp)
     return (cp >= 0x3400 and cp <= 0x4DBF) or (cp >= 0x4E00 and cp <= 0x9FFF)
         or (cp >= 0xF900 and cp <= 0xFAFF) or (cp >= 0x20000 and cp <= 0x2FFFF)
 end
-function TranslationEngine.hasKana(cp)
+local function hasKana(cp)
     return (cp >= 0x3040 and cp <= 0x30FF) or (cp >= 0x31F0 and cp <= 0x31FF) or (cp >= 0xFF66 and cp <= 0xFF9F)
 end
-function TranslationEngine.hasHangul(cp)
+local function hasHangul(cp)
     return (cp >= 0xAC00 and cp <= 0xD7AF) or (cp >= 0x1100 and cp <= 0x11FF) or (cp >= 0x3130 and cp <= 0x318F)
 end
-function TranslationEngine.hasCyr(cp) return cp >= 0x0400 and cp <= 0x04FF end
-function TranslationEngine.hasLatin(cp) return (cp >= 97 and cp <= 122) or (cp >= 0xC0 and cp <= 0x24F) end
-function TranslationEngine.hasDigit(cp) return cp >= 48 and cp <= 57 end
+local function hasCyr(cp) return cp >= 0x0400 and cp <= 0x04FF end
+local function hasLatin(cp) return (cp >= 97 and cp <= 122) or (cp >= 0xC0 and cp <= 0x24F) end
+local function hasDigit(cp) return cp >= 48 and cp <= 57 end
+TranslationEngine.hasHan = hasHan
+TranslationEngine.hasKana = hasKana
+TranslationEngine.hasHangul = hasHangul
+TranslationEngine.hasCyr = hasCyr
+TranslationEngine.hasLatin = hasLatin
+TranslationEngine.hasDigit = hasDigit
 
-function TranslationEngine.segmentChatIntoTokens(text)
-    local tokens, i, nodeEntry = {}, 1, #text
-    local cps = {}
-    while i <= nodeEntry do
-        local cp, subIndex = TranslationEngine.decodeUtf8Codepoint(text, i)
+local function segmentChatIntoTokens(text)
+    local tokens, i, textLen = {}, 1, #text
+    local cpsCp, cpsN, cpsS, cpsE = {}, {}, {}, {}
+    local nCps = 0
+    while i <= textLen do
+        local cp, nextI = decodeUtf8(text, i)
         if not cp then break end
-        cps[#cps + 1] = { cp = cp, n = TranslationEngine.normalizeFullwidthCodepoint(cp), s = text:sub(i, subIndex - 1) }
-        i = subIndex
+        nCps = nCps + 1
+        cpsCp[nCps] = cp
+        cpsN[nCps] = normalizeCp(cp)
+        cpsS[nCps] = i
+        cpsE[nCps] = nextI - 1
+        i = nextI
     end
-    local k = 1
-    while k <= #cps do
-        local themeColor = cps[k]
-        local ncVal = themeColor.n
-        if TranslationEngine.hasHan(ncVal) or TranslationEngine.hasKana(ncVal) or TranslationEngine.hasHangul(ncVal) then
-            tokens[#tokens + 1] = { kind = "cjk", text = themeColor.s, key = TranslationEngine.encodeUtf8Codepoint(ncVal) }
+    local k, nTokens, hasSlash = 1, 0, false
+    while k <= nCps do
+        local ncVal = cpsN[k]
+        if hasHan(ncVal) or hasKana(ncVal) or hasHangul(ncVal) then
+            local sText = sub(text, cpsS[k], cpsE[k])
+            local keyText = (ncVal == cpsCp[k]) and sText or encodeUtf8(ncVal)
+            nTokens = nTokens + 1
+            tokens[nTokens] = { kind = "cjk", text = sText, key = keyText }
             k = k + 1
-        elseif TranslationEngine.hasLatin(ncVal) or TranslationEngine.hasCyr(ncVal) or TranslationEngine.hasDigit(ncVal) then
-            local raw, lookupKey = {}, {}
-            while k <= #cps do
-                local dataEntry = cps[k]
-                local dnVal = dataEntry.n
-                local inWord = TranslationEngine.hasLatin(dnVal) or TranslationEngine.hasCyr(dnVal) or TranslationEngine.hasDigit(dnVal)
-
-                if not inWord and #raw > 0 then
-                    local nxVal = cps[k + 1]
-                    local prevN = cps[k - 1] and cps[k - 1].n
+        elseif hasLatin(ncVal) or hasCyr(ncVal) or hasDigit(ncVal) then
+            local kStart, changed = k, false
+            while k <= nCps do
+                local dnVal = cpsN[k]
+                local inWord = hasLatin(dnVal) or hasCyr(dnVal) or hasDigit(dnVal)
+                if not inWord and k > kStart then
+                    local nxN = cpsN[k + 1]
+                    local prevN = cpsN[k - 1]
                     if dnVal == 47 then
                         inWord = true
                     elseif dnVal == 45 or dnVal == 39 then
-
-                        inWord = nxVal and (TranslationEngine.hasLatin(nxVal.n) or TranslationEngine.hasCyr(nxVal.n)) or false
+                        inWord = nxN ~= nil and (hasLatin(nxN) or hasCyr(nxN))
                     elseif dnVal == 46 then
-
-                        inWord = (prevN and TranslationEngine.hasDigit(prevN) and nxVal and TranslationEngine.hasDigit(nxVal.n)) or false
+                        inWord = (prevN ~= nil and hasDigit(prevN) and nxN ~= nil and hasDigit(nxN))
                     end
                 end
                 if not inWord then break end
-                raw[#raw + 1] = dataEntry.s
-                lookupKey[#lookupKey + 1] = TranslationEngine.encodeUtf8Codepoint(dnVal)
+                if dnVal ~= cpsCp[k] then changed = true end
                 k = k + 1
             end
-            tokens[#tokens + 1] = { kind = "word", text = table.concat(raw), key = table.concat(lookupKey) }
+            local rawText = sub(text, cpsS[kStart], cpsE[k - 1])
+            local keyText
+            if not changed then
+                keyText = rawText
+            else
+                local lookupKey, lk = {}, 0
+                for idx = kStart, k - 1 do
+                    lk = lk + 1
+                    local dn = cpsN[idx]
+                    lookupKey[lk] = (dn == cpsCp[idx]) and sub(text, cpsS[idx], cpsE[idx]) or encodeUtf8(dn)
+                end
+                keyText = tconcat(lookupKey)
+            end
+            nTokens = nTokens + 1
+            tokens[nTokens] = { kind = "word", text = rawText, key = keyText }
         elseif ncVal == 32 or ncVal == 9 or ncVal == 10 or ncVal == 13 or ncVal == 0xA0 or ncVal == 0x3000 then
-            if not tokens[#tokens] or tokens[#tokens].kind ~= "space" then
-                tokens[#tokens + 1] = { kind = "space", text = " ", key = " " }
+            if nTokens == 0 or tokens[nTokens].kind ~= "space" then
+                nTokens = nTokens + 1
+                tokens[nTokens] = { kind = "space", text = " ", key = " " }
             end
             k = k + 1
         else
-            tokens[#tokens + 1] = { kind = "other", text = (ncVal < 128) and char(ncVal) or themeColor.s, key = TranslationEngine.encodeUtf8Codepoint(ncVal) }
+            local sText, keyText
+            if ncVal < 128 then
+                sText = char(ncVal)
+                keyText = sText
+                if ncVal == 47 then hasSlash = true end
+            else
+                sText = sub(text, cpsS[k], cpsE[k])
+                keyText = (ncVal == cpsCp[k]) and sText or encodeUtf8(ncVal)
+            end
+            nTokens = nTokens + 1
+            tokens[nTokens] = { kind = "other", text = sText, key = keyText }
             k = k + 1
         end
     end
 
-    local merged, subIndex = {}, 1
-    while subIndex <= #tokens do
+    if not hasSlash then return tokens end
+    local merged, subIndex, m = {}, 1, 0
+    while subIndex <= nTokens do
         local resolvedValue, nxVal = tokens[subIndex], tokens[subIndex + 1]
         if resolvedValue.key == "/" and nxVal and nxVal.kind == "word" and (nxVal.key == "w" or nxVal.key == "whisper") then
-            merged[#merged + 1] = {kind="word",text=resolvedValue.text..nxVal.text,key="/"..nxVal.key};subIndex=subIndex+2
-        else merged[#merged + 1] = resolvedValue;subIndex=subIndex+1 end
+            m = m + 1
+            merged[m] = { kind = "word", text = resolvedValue.text .. nxVal.text, key = "/" .. nxVal.key }
+            subIndex = subIndex + 2
+        else
+            m = m + 1
+            merged[m] = resolvedValue
+            subIndex = subIndex + 1
+        end
     end
     return merged
 end
+TranslationEngine.segmentChatIntoTokens = segmentChatIntoTokens
 
 local activeLanguageDict = {}
 local resolveMaxLen = {}
+local compiledLangs = {}
 local normKeyCache, normLenCache, normCacheCount = {}, {}, 0
+
+local scCp, scN, scS, scE, scOut, scWord = {}, {}, {}, {}, {}, {}
+
+local function computeNormKey(term)
+    local tLen = #term
+    if tLen == 0 then return "", 0 end
+    local b1 = byte(term, 1)
+    if b1 < 128 then
+        if b1 ~= 32 and byte(term, tLen) ~= 32 and not find(term, "  ", 1, true) then
+            if not find(term, "[^a-z0-9 ]") then
+                if not find(term, " ", 1, true) then
+                    return term, 1
+                end
+                local _, spaces = gsub(term, " ", " ")
+                return term, spaces * 2 + 1
+            elseif not find(term, "[^a-zA-Z0-9 ]") then
+                local low = term:lower()
+                if not find(low, " ", 1, true) then
+                    return low, 1
+                end
+                local _, spaces = gsub(low, " ", " ")
+                return low, spaces * 2 + 1
+            end
+        end
+    elseif b1 >= 234 and b1 <= 237 then
+        local pos, tokCount, prevSpace, ok = 1, 0, false, true
+        while pos <= tLen do
+            local c1 = byte(term, pos)
+            if c1 == 32 then
+                if pos == 1 or pos == tLen or prevSpace then ok = false; break end
+                prevSpace = true
+                tokCount = tokCount + 1
+                pos = pos + 1
+            elseif c1 >= 234 and c1 <= 237 and pos + 2 <= tLen then
+                local c2, c3 = byte(term, pos + 1), byte(term, pos + 2)
+                if c2 >= 128 and c2 <= 191 and c3 >= 128 and c3 <= 191
+                    and (c1 > 234 or c2 >= 176)
+                    and (c1 < 237 or c2 < 158 or (c2 == 158 and c3 <= 175)) then
+                    prevSpace = false
+                    tokCount = tokCount + 1
+                    pos = pos + 3
+                else
+                    ok = false; break
+                end
+            else
+                ok = false; break
+            end
+        end
+        if ok then return term, tokCount end
+    elseif b1 == 208 or b1 == 209 then
+        local pos, spaces, prevSpace, ok = 1, 0, false, true
+        while pos <= tLen do
+            local c1 = byte(term, pos)
+            if c1 == 32 then
+                if pos == 1 or pos == tLen or prevSpace then ok = false; break end
+                prevSpace = true
+                spaces = spaces + 1
+                pos = pos + 1
+            elseif pos + 1 <= tLen then
+                local c2 = byte(term, pos + 1)
+                if (c1 == 208 and c2 >= 176 and c2 <= 191) or (c1 == 209 and c2 >= 128 and c2 <= 143) then
+                    prevSpace = false
+                    pos = pos + 2
+                else
+                    ok = false; break
+                end
+            else
+                ok = false; break
+            end
+        end
+        if ok then return term, spaces * 2 + 1 end
+    end
+    local i, nCps = 1, 0
+    while i <= tLen do
+        local cp, nextI = decodeUtf8(term, i)
+        if not cp then break end
+        nCps = nCps + 1
+        scCp[nCps] = cp
+        scN[nCps] = normalizeCp(cp)
+        scS[nCps] = i
+        scE[nCps] = nextI - 1
+        i = nextI
+    end
+    local k, np = 1, 0
+    while k <= nCps do
+        local ncVal = scN[k]
+        if hasHan(ncVal) or hasKana(ncVal) or hasHangul(ncVal) then
+            np = np + 1
+            scOut[np] = (ncVal == scCp[k]) and sub(term, scS[k], scE[k]) or encodeUtf8(ncVal)
+            k = k + 1
+        elseif hasLatin(ncVal) or hasCyr(ncVal) or hasDigit(ncVal) then
+            local kStart, changed = k, false
+            while k <= nCps do
+                local dnVal = scN[k]
+                local inWord = hasLatin(dnVal) or hasCyr(dnVal) or hasDigit(dnVal)
+                if not inWord and k > kStart then
+                    local nxN = (k < nCps) and scN[k + 1] or nil
+                    local prevN = scN[k - 1]
+                    if dnVal == 47 then
+                        inWord = true
+                    elseif dnVal == 45 or dnVal == 39 then
+                        inWord = nxN ~= nil and (hasLatin(nxN) or hasCyr(nxN))
+                    elseif dnVal == 46 then
+                        inWord = (prevN ~= nil and hasDigit(prevN) and nxN ~= nil and hasDigit(nxN))
+                    end
+                end
+                if not inWord then break end
+                if dnVal ~= scCp[k] then changed = true end
+                k = k + 1
+            end
+            local keyText
+            if not changed then
+                keyText = sub(term, scS[kStart], scE[k - 1])
+            else
+                local lk = 0
+                for idx = kStart, k - 1 do
+                    lk = lk + 1
+                    local dn = scN[idx]
+                    scWord[lk] = (dn == scCp[idx]) and sub(term, scS[idx], scE[idx]) or encodeUtf8(dn)
+                end
+                keyText = tconcat(scWord, "", 1, lk)
+            end
+            if np > 0 and scOut[np] == "/" and (keyText == "w" or keyText == "whisper") then
+                scOut[np] = "/" .. keyText
+            else
+                np = np + 1
+                scOut[np] = keyText
+            end
+        elseif ncVal == 32 or ncVal == 9 or ncVal == 10 or ncVal == 13 or ncVal == 0xA0 or ncVal == 0x3000 then
+            if np > 0 and scOut[np] ~= " " then
+                np = np + 1
+                scOut[np] = " "
+            end
+            k = k + 1
+        else
+            np = np + 1
+            if ncVal < 128 then
+                scOut[np] = char(ncVal)
+            else
+                scOut[np] = (ncVal == scCp[k]) and sub(term, scS[k], scE[k]) or encodeUtf8(ncVal)
+            end
+            k = k + 1
+        end
+    end
+    while np > 0 and scOut[np] == " " do np = np - 1 end
+    if np == 0 then return "", 0 end
+    if np == 1 then return scOut[1], 1 end
+    return tconcat(scOut, "", 1, np), np
+end
 
 function TranslationEngine.resolveNormKey(term)
     local cachedKey = normKeyCache[term]
     if cachedKey ~= nil then
         return cachedKey, normLenCache[term]
     end
-    local parts = {}
-    for _, resolvedValue in ipairs(TranslationEngine.segmentChatIntoTokens(term)) do
-        if resolvedValue.kind == "space" then
-            if #parts > 0 and parts[#parts] ~= " " then parts[#parts + 1] = " " end
-        else
-            parts[#parts + 1] = resolvedValue.key
-        end
-    end
-    while parts[#parts] == " " do parts[#parts] = nil end
-    local resKey, resLen = table.concat(parts), #parts
+    local resKey, resLen = computeNormKey(term)
     if #term <= 160 then
         if normCacheCount > 4096 then
             wipe(normKeyCache)
@@ -158,29 +355,113 @@ function TranslationEngine.resolveNormKey(term)
     return resKey, resLen
 end
 
-function TranslationEngine.compileLanguageDictionaries()
-    for langCode, raw in pairs(ns.RawGlossary) do
-        local dataEntry, maxLen = {}, 1
-        for line in raw:gmatch("[^\r\n]+") do
-            local term, koVal, enVal = line:match("^%s*(.-)%s*=%s*(.-)%s*=%s*(.-)%s*$")
-            if term and term ~= "" then
-                local lookupKey, strLength = TranslationEngine.resolveNormKey(term)
-                dataEntry[lookupKey] = { koVal, enVal, term }
-                if strLength > maxLen then maxLen = strLength end
+local function trimFast(s)
+    local n = #s
+    if n == 0 then return s end
+    local b1, b2 = byte(s, 1), byte(s, n)
+    if b1 <= 32 or b2 <= 32 then
+        return (gsub(gsub(s, "^%s+", ""), "%s+$", ""))
+    end
+    return s
+end
+
+local function ensureLanguageDict(langCode)
+    if compiledLangs[langCode] then
+        return rawget(activeLanguageDict, langCode)
+    end
+    local rawMap = ns.RawGlossary
+    local raw = rawMap and rawMap[langCode]
+    if not raw then
+        return rawget(activeLanguageDict, langCode)
+    end
+    compiledLangs[langCode] = true
+    rawMap[langCode] = nil
+    local dataEntry, maxLen = {}, 1
+    local pos, rawLen = 1, #raw
+    while pos <= rawLen do
+        local lineEnd = find(raw, "\n", pos, true)
+        local nextPos
+        if lineEnd then
+            nextPos = lineEnd + 1
+            if lineEnd > pos and byte(raw, lineEnd - 1) == 13 then
+                lineEnd = lineEnd - 1
+            end
+        else
+            lineEnd = rawLen + 1
+            nextPos = rawLen + 1
+        end
+        if lineEnd > pos then
+            local eq1 = find(raw, "=", pos, true)
+            if eq1 and eq1 > pos and eq1 < lineEnd then
+                local eq2 = find(raw, "=", eq1 + 1, true)
+                if eq2 and eq2 < lineEnd then
+                    local needsTrim = (byte(raw, pos) <= 32) or (byte(raw, eq1 - 1) <= 32)
+                        or (eq2 > eq1 + 1 and (byte(raw, eq1 + 1) <= 32 or byte(raw, eq2 - 1) <= 32))
+                        or (lineEnd - 1 > eq2 and (byte(raw, eq2 + 1) <= 32 or byte(raw, lineEnd - 1) <= 32))
+                    if not needsTrim then
+                        local term = sub(raw, pos, eq1 - 1)
+                        local lookupKey, strLength = computeNormKey(term)
+                        dataEntry[lookupKey] = sub(raw, pos, lineEnd - 1)
+                        if strLength > maxLen then maxLen = strLength end
+                    else
+                        local term = trimFast(sub(raw, pos, eq1 - 1))
+                        if term ~= "" then
+                            local koVal = trimFast(sub(raw, eq1 + 1, eq2 - 1))
+                            local enVal = trimFast(sub(raw, eq2 + 1, lineEnd - 1))
+                            local lookupKey, strLength = computeNormKey(term)
+                            dataEntry[lookupKey] = term .. "=" .. koVal .. "=" .. enVal
+                            if strLength > maxLen then maxLen = strLength end
+                        end
+                    end
+                end
             end
         end
-        activeLanguageDict[langCode], resolveMaxLen[langCode] = dataEntry, maxLen
+        pos = nextPos
+    end
+    rawset(activeLanguageDict, langCode, dataEntry)
+    rawset(resolveMaxLen, langCode, maxLen)
+    return dataEntry
+end
+TranslationEngine.ensureLanguageDict = ensureLanguageDict
+
+setmetatable(activeLanguageDict, {
+    __index = function(_, langCode)
+        return ensureLanguageDict(langCode)
+    end,
+})
+setmetatable(resolveMaxLen, {
+    __index = function(_, langCode)
+        ensureLanguageDict(langCode)
+        return rawget(resolveMaxLen, langCode)
+    end,
+})
+
+function TranslationEngine.compileLanguageDictionaries()
+    if not ns.RawGlossary then return end
+    local pending = {}
+    for langCode in pairs(ns.RawGlossary) do
+        pending[#pending + 1] = langCode
+    end
+    for idx = 1, #pending do
+        ensureLanguageDict(pending[idx])
     end
 end
-TranslationEngine.compileLanguageDictionaries()
 ns.Dict = activeLanguageDict
 ns.DictMaxLen = resolveMaxLen
 ns.NormalizeGlossaryLookupKey = TranslationEngine.resolveNormKey
 
 function TranslationEngine.resolveTermMeaning(e, target)
-
-    if e.custom then return e.custom end
-    local koVal, enVal = e[1], e[2]
+    local koVal, enVal
+    if type(e) == "string" then
+        local e1 = find(e, "=", 1, true)
+        local e2 = e1 and find(e, "=", e1 + 1, true)
+        if not e2 then return "" end
+        koVal = sub(e, e1 + 1, e2 - 1)
+        enVal = sub(e, e2 + 1)
+    else
+        if e.custom then return e.custom end
+        koVal, enVal = e[1], e[2]
+    end
     if enVal == "" and koVal == "" then return "" end
     if target == "ko" then return koVal ~= "" and koVal or enVal end
     if target == "en" or enVal == "" then return enVal ~= "" and enVal or koVal end
@@ -194,9 +475,8 @@ ns.LookupGlossaryTranslation = TranslationEngine.resolveTermMeaning
 
 local SPANISH_STRONG_WORDS = {buscas=true,busques=true,prepararte=true,lanzamiento=true,recluta=true,latinos=true,unite=true,preparate=true,busco=true,buscamos=true,vendo=true,compro=true,necesito=true,necesitamos=true,puedes=true,tienes=true,tenemos=true,quiero=true,queremos=true,invitarme=true,["invítame"]=true,sanador=true,sanadores=true,tanque=true,mazmorra=true,hermandad=true,gracias=true,hola=true}
 local SPANISH_MARKER_WORDS = {para=true,quiero=true,con=true,por=true,favor=true,grupo=true,["misión"]=true,misiones=true,["maná"]=true,["raíz"]=true,terrenal=true,alguien=true,puedo=true}
-
-local SPANISH_STRONG_WORDS = {buscas=true,busques=true,prepararte=true,lanzamiento=true,recluta=true,latinos=true,unite=true,preparate=true,busco=true,buscamos=true,vendo=true,compro=true,necesito=true,necesitamos=true,puedes=true,tienes=true,tenemos=true,quiero=true,queremos=true,invitarme=true,["invítame"]=true,sanador=true,sanadores=true,tanque=true,mazmorra=true,hermandad=true,gracias=true,hola=true}
-local SPANISH_MARKER_WORDS = {para=true,quiero=true,con=true,por=true,favor=true,grupo=true,["misión"]=true,misiones=true,["maná"]=true,["raíz"]=true,terrenal=true,alguien=true,puedo=true}
+local DE_FR_LANGS = { "de", "fr" }
+local ZH_CLASS_ABBR = { fm=true, t=true, n=true, dps=true, dz=true, fs=true, lr=true, ms=true, qs=true, sm=true, ss=true, xd=true, zs=true }
 
 local GERMAN_STRONG_WORDS = {ich=true,nicht=true,und=true,auch=true,noch=true,schon=true,jetzt=true,bitte=true,danke=true,
     suche=true,suchen=true,brauche=true,brauchen=true,jemand=true,gruppe=true,heiler=true,kein=true,keine=true,wir=true,
@@ -239,32 +519,37 @@ function TranslationEngine.detectDominantScriptLang(text)
     local han, kana, hangul, cyr, lat = 0, 0, 0, 0, 0
     local i, nodeEntry = 1, #text
     while i <= nodeEntry do
-        local cp, subIndex = TranslationEngine.decodeUtf8Codepoint(text, i)
+        local cp, subIndex = decodeUtf8(text, i)
         if not cp then break end
-        cp = TranslationEngine.normalizeFullwidthCodepoint(cp)
-        if TranslationEngine.hasHangul(cp) then hangul = hangul + 1
-        elseif TranslationEngine.hasKana(cp) then kana = kana + 1
-        elseif TranslationEngine.hasHan(cp) then han = han + 1
-        elseif TranslationEngine.hasCyr(cp) then cyr = cyr + 1
-        elseif TranslationEngine.hasLatin(cp) then lat = lat + 1 end
+        cp = normalizeCp(cp)
+        if hasHangul(cp) then hangul = hangul + 1
+        elseif hasKana(cp) then kana = kana + 1
+        elseif hasHan(cp) then han = han + 1
+        elseif hasCyr(cp) then cyr = cyr + 1
+        elseif hasLatin(cp) then lat = lat + 1 end
         i = subIndex
     end
     if hangul > 0 and hangul >= han + kana + cyr then return "ko" end
     if kana > 0 then return "ja" end
     if han > 0 then
         local lookupKey = TranslationEngine.resolveNormKey(text)
-        if activeLanguageDict.ja and activeLanguageDict.ja[lookupKey] and not (activeLanguageDict.zh and activeLanguageDict.zh[lookupKey]) then return "ja" end
+        if not (activeLanguageDict.zh and activeLanguageDict.zh[lookupKey])
+            and (#lookupKey <= 24 or rawget(activeLanguageDict, "ja"))
+            and activeLanguageDict.ja and activeLanguageDict.ja[lookupKey] then
+            return "ja"
+        end
         return "zh"
     end
     if cyr > 0 then return "ru" end
     if lat >= 2 and hangul == 0 then
         local lookupKey = TranslationEngine.resolveNormKey(text)
         local english = activeLanguageDict.en or {}
+        local inEnglish = english[lookupKey] ~= nil
 
-        if activeLanguageDict.es and activeLanguageDict.es[lookupKey] and not english[lookupKey] then return "es" end
+        if not inEnglish and activeLanguageDict.es and activeLanguageDict.es[lookupKey] then return "es" end
 
         local lower = text:lower()
-        local tokens = TranslationEngine.segmentChatIntoTokens(text)
+        local tokens = segmentChatIntoTokens(text)
         local _, deScore, frScore = latinNeighbourLang(text, tokens)
         local notEnglish = false
         for _, token in ipairs(tokens) do
@@ -273,13 +558,15 @@ function TranslationEngine.detectDominantScriptLang(text)
                 break
             end
         end
-        local several = lookupKey:find("%s") ~= nil
+        local several = find(lookupKey, "%s") ~= nil
         local onlyIn
-        for _, code in ipairs({ "de", "fr" }) do
-            if activeLanguageDict[code] and activeLanguageDict[code][lookupKey] and not english[lookupKey]
-                and (not several or lower:find(code == "de" and GERMAN_LETTERS or FRENCH_LETTERS)
-                    or notEnglish or (code == "de" and deScore or frScore) >= 1) then
-                onlyIn = onlyIn == nil and code or false
+        if not inEnglish then
+            for _, code in ipairs(DE_FR_LANGS) do
+                if (not several or lower:find(code == "de" and GERMAN_LETTERS or FRENCH_LETTERS)
+                    or notEnglish or (code == "de" and deScore or frScore) >= 1)
+                    and activeLanguageDict[code] and activeLanguageDict[code][lookupKey] then
+                    onlyIn = onlyIn == nil and code or false
+                end
             end
         end
         if onlyIn then return onlyIn end
@@ -390,8 +677,10 @@ function TranslationEngine.resolveSlashMeaning(lookupKey, langCode, target)
     if not lookupKey:find("/", 1, true) or lookupKey:find(":", 1, true)
         or lookupKey:sub(1,1) == "/" or lookupKey:sub(-1) == "/" or lookupKey:find("//",1,true) then return end
     local meanings = {}
+    local d1 = activeLanguageDict[langCode]
+    local d2 = (langCode ~= "en") and activeLanguageDict.en or nil
     for part in lookupKey:gmatch("[^/]+") do
-        local entry = TranslationEngine.lookup({activeLanguageDict[langCode] or {}, activeLanguageDict.en or {}}, part)
+        local entry = (d1 and d1[part]) or (d2 and d2[part])
         local value = entry and TranslationEngine.resolveTermMeaning(entry, target) or TranslationEngine.matchChatPhrasePattern(part, langCode, target)
         if not value or value == "" then return end
         meanings[#meanings+1] = value
@@ -599,20 +888,27 @@ function TranslationEngine.translateTokenSequence(text, langCode, target, option
         currentLanguage = tokenLanguages[i] or langCode
         local sourceVal = currentLanguage
 
-        if langCode == "zh" and resolvedValue.kind == "word" and ({fm=true,t=true,n=true,dps=true,dz=true,fs=true,lr=true,ms=true,qs=true,sm=true,ss=true,xd=true,zs=true})[resolvedValue.key] then
+        if langCode == "zh" and resolvedValue.kind == "word" and ZH_CLASS_ABBR[resolvedValue.key] then
             sourceVal = "zh"
             currentLanguage = sourceVal
         end
         local cjkMode = sourceVal == "zh" or sourceVal == "ja" or sourceVal == "ko"
-        local mainDicts = sourceVal == "ja" and {activeLanguageDict.ja, activeLanguageDict.zh} or {activeLanguageDict[sourceVal] or {}}
-        local wordDicts = {activeLanguageDict[sourceVal] or {}, activeLanguageDict.en or {}}
-
-        if sourceVal == "en" and activeLanguageDict.es then wordDicts[3] = activeLanguageDict.es end
-        local maxLen = resolveMaxLen[sourceVal] or 1
-        if sourceVal == "ja" then maxLen = math.max(maxLen, resolveMaxLen.zh or 1) end
         local localSource = ns.SAME_SOURCE and ns.SAME_SOURCE[target] == sourceVal
         local disabled = not (options and options.outgoing) and ns.db and ns.db.chat and ns.db.chat.langs and ns.db.chat.langs[sourceVal] == false
-        if disabled then mainDicts, wordDicts = {}, {} end
+        local mainDict1, mainDict2, wordFallbackDict
+        local maxLen = 1
+        if not disabled then
+            mainDict1 = activeLanguageDict[sourceVal]
+            maxLen = resolveMaxLen[sourceVal] or 1
+            if sourceVal == "ja" then
+                mainDict2 = activeLanguageDict.zh
+                local zhMax = resolveMaxLen.zh or 1
+                if zhMax > maxLen then maxLen = zhMax end
+            end
+            if sourceVal ~= "en" then
+                wordFallbackDict = activeLanguageDict.en
+            end
+        end
 
         local t2Val, t3Val = tokens[i + 1], tokens[i + 2]
         if (sourceVal == "zh" or sourceVal == "ja") and not localSource and not disabled and resolvedValue.kind == "word" and resolvedValue.key:find("^%d%d?$")
@@ -654,20 +950,29 @@ function TranslationEngine.translateTokenSequence(text, langCode, target, option
                     keys[#keys + 1] = tjVal.key
                     used = used + 1
                     last = tjVal.kind
-                    local lookupKey = table.concat(keys)
-                    local e = TranslationEngine.lookup(mainDicts, lookupKey)
+                    local lookupKey = tconcat(keys)
+                    local e = (mainDict1 and mainDict1[lookupKey]) or (mainDict2 and mainDict2[lookupKey])
                     if e and sourceVal == "ko" and (lookupKey == "전부" or lookupKey == "수도") then
                         e = koreanRaidTerm(lookupKey, text) or e
                     end
-                    if not e and used == 1 and tjVal.kind == "word" then
-                        e = TranslationEngine.lookup(wordDicts, lookupKey) or (recruitment and recruitment[lookupKey])
+                    if not e and used == 1 and tjVal.kind == "word" and not disabled then
+                        if wordFallbackDict then
+                            e = wordFallbackDict[lookupKey]
+                        elseif sourceVal == "en" then
+                            local esDict = activeLanguageDict.es
+                            e = esDict and esDict[lookupKey]
+                        end
+                        if not e and recruitment then
+                            e = recruitment[lookupKey]
+                        end
                     end
                     if e then best, bestJ = e, subIndex end
                 elseif tjVal.kind == "other" and (tjVal.key:match("^[%p]$")) then
 
                     keys[#keys + 1] = tjVal.key
                     used = used + 1
-                    local e = TranslationEngine.lookup(mainDicts, table.concat(keys))
+                    local lookupKey = tconcat(keys)
+                    local e = (mainDict1 and mainDict1[lookupKey]) or (mainDict2 and mainDict2[lookupKey])
                     if e then best, bestJ = e, subIndex end
                 else
                     break
@@ -686,22 +991,23 @@ function TranslationEngine.translateTokenSequence(text, langCode, target, option
                     if not (options and options.outgoing) and xlVal and ns.db and ns.db.chat
                         and ns.db.chat.langs and ns.db.chat.langs[xlVal] == false then break end
                     parts[#parts + 1] = txVal.key
-                    local lookupKey = table.concat(parts)
+                    local lookupKey = tconcat(parts)
                     if not ns.CustomPrefixes[lookupKey] then break end
                     if ns.CustomEntries[lookupKey] then best, bestJ = ns.CustomEntries[lookupKey], x end
                 end
             end
             if best then
+                local isCustom = type(best) == "table" and best.custom ~= nil
                 local orig = {}
                 for x = i, bestJ do orig[#orig + 1] = tokens[x].text end
-                local term = table.concat(orig)
+                local term = tconcat(orig)
                 for x = i, bestJ do
                     if tokens[x].kind ~= "space" and not hasNumber(tokens[x])
-                        and (not localSource or best.custom) then coverHit = coverHit + 1 end
+                        and (not localSource or isCustom) then coverHit = coverHit + 1 end
                 end
-                local meaning = (localSource and not best.custom) and term or TranslationEngine.resolveTermMeaning(best, target)
+                local meaning = (localSource and not isCustom) and term or TranslationEngine.resolveTermMeaning(best, target)
                 usedLanguages[sourceVal] = true
-                if not localSource or best.custom then foreignFound = foreignFound + 1; foreignChars = foreignChars + #term end
+                if not localSource or isCustom then foreignFound = foreignFound + 1; foreignChars = foreignChars + #term end
                 if meaning ~= "" then emit("hit", meaning) end
 
                 local short = (resolvedValue.kind == "word" and i == bestJ and #resolvedValue.key <= 2 and not cjkMode)
@@ -829,3 +1135,287 @@ TranslationEngine.MatchChatPhrasePattern = ns.MatchChatPhrasePattern
 TranslationEngine.LookupGlossaryTranslation = ns.LookupGlossaryTranslation
 TranslationEngine.NormalizeGlossaryLookupKey = ns.NormalizeGlossaryLookupKey
 TranslationEngine.LookupSlashCompoundTranslation = ns.LookupSlashCompoundTranslation
+
+local API_SRC_MAP = {
+    ko = "ko", kr = "ko", kokr = "ko",
+    en = "en", enus = "en", engb = "en",
+    zh = "zh", cn = "zh", tw = "zh", zhcn = "zh", zhtw = "zh",
+    ja = "ja", jp = "ja", jajp = "ja",
+    ru = "ru", ruru = "ru",
+    de = "de", dede = "de",
+    fr = "fr", frfr = "fr",
+    es = "es", eses = "es", esmx = "es",
+}
+
+local API_DST_MAP = {
+    ko = "ko", kr = "ko", kokr = "ko",
+    en = "en", enus = "en", engb = "en",
+    zh = "zhCN", cn = "zhCN", zhcn = "zhCN",
+    tw = "zhTW", zhtw = "zhTW",
+    ja = "ja", jp = "ja", jajp = "ja",
+    ru = "ru", ruru = "ru",
+    de = "de", dede = "de",
+    fr = "fr", frfr = "fr",
+    es = "es", eses = "es", esmx = "es",
+}
+
+local function normalizeApiSrc(code)
+    if not TranslationEngine.safeString(code) or code == "" then return nil end
+    return API_SRC_MAP[code:lower()]
+end
+
+local function normalizeApiDst(code)
+    if not TranslationEngine.safeString(code) or code == "" then return nil end
+    return API_DST_MAP[code:lower()]
+end
+
+local function sameLanguagePair(src, dst)
+    if not src or not dst then return false end
+    local dstBase = (dst == "zhCN" or dst == "zhTW") and "zh" or dst
+    return src == dstBase
+end
+
+local function stripChatCodesForApi(msg, stripLinkText)
+    msg = gsub(msg, "|cn[%w_]+:", "")
+    msg = gsub(msg, "|c%x%x%x%x%x%x%x%x", "")
+    msg = gsub(msg, "|r", "")
+    msg = gsub(msg, "|T.-|t", "")
+    msg = gsub(msg, "|A.-|a", "")
+    msg = gsub(msg, "|K.-|k", " ")
+    msg = gsub(msg, "|n", " ")
+    if stripLinkText then
+        msg = gsub(msg, "|H.-|h.-|h", " ")
+    else
+        msg = gsub(msg, "|H.-|h(.-)|h", "%1")
+    end
+    msg = gsub(msg, "||", "|")
+    return trimFast(msg)
+end
+
+local function normalizeApiOutput(s, dst)
+    s = gsub(s, "%s+", " ")
+    if dst == "zhCN" or dst == "zhTW" or dst == "ja" then
+        local prev
+        repeat
+            prev = s
+            s = gsub(s, "([\227-\233][\128-\191][\128-\191]) ([\227-\233][\128-\191][\128-\191])", "%1%2")
+        until s == prev
+    end
+    return trimFast(s)
+end
+
+local function squashComparable(s)
+    s = gsub(tostring(s or ""), "|c%x%x%x%x%x%x%x%x", "")
+    s = gsub(s, "|r", "")
+    s = gsub(s, "[%s%p]", "")
+    return s:lower()
+end
+
+local LRU_CAPACITY = 256
+local LRU_NIL = {}
+local lruMap, lruHead, lruTail, lruCount = {}, nil, nil, 0
+
+local function lruDetach(node)
+    local p, n = node.prev, node.next
+    if p then p.next = n else lruHead = n end
+    if n then n.prev = p else lruTail = p end
+    node.prev, node.next = nil, nil
+end
+
+local function lruPushHead(node)
+    node.prev = nil
+    node.next = lruHead
+    if lruHead then lruHead.prev = node else lruTail = node end
+    lruHead = node
+end
+
+local function lruGet(key)
+    local node = lruMap[key]
+    if not node then return false, nil end
+    if node ~= lruHead then
+        lruDetach(node)
+        lruPushHead(node)
+    end
+    return true, node.val
+end
+
+local function lruPut(key, val)
+    local node = lruMap[key]
+    if node then
+        node.val = val
+        if node ~= lruHead then
+            lruDetach(node)
+            lruPushHead(node)
+        end
+        return
+    end
+    node = { key = key, val = val }
+    lruMap[key] = node
+    lruPushHead(node)
+    lruCount = lruCount + 1
+    if lruCount > LRU_CAPACITY and lruTail then
+        local evict = lruTail
+        lruDetach(evict)
+        lruMap[evict.key] = nil
+        lruCount = lruCount - 1
+    end
+end
+
+local CLASS_NAMES = {
+    WARRIOR = { en = "Warrior", ko = "전사", zhCN = "战士", zhTW = "戰士", ja = "戦士", ru = "Воин", de = "Krieger", fr = "Guerrier", es = "Guerrero" },
+    PALADIN = { en = "Paladin", ko = "성기사", zhCN = "圣骑士", zhTW = "聖騎士", ja = "パラディン", ru = "Паладин", de = "Paladin", fr = "Paladin", es = "Paladín" },
+    HUNTER  = { en = "Hunter", ko = "사냥꾼", zhCN = "猎人", zhTW = "獵人", ja = "ハンター", ru = "Охотник", de = "Jäger", fr = "Chasseur", es = "Cazador" },
+    ROGUE   = { en = "Rogue", ko = "도적", zhCN = "盗贼", zhTW = "盜賊", ja = "ローグ", ru = "Разбойник", de = "Schurke", fr = "Voleur", es = "Pícaro" },
+    PRIEST  = { en = "Priest", ko = "사제", zhCN = "牧师", zhTW = "牧師", ja = "プリースト", ru = "Жрец", de = "Priester", fr = "Prêtre", es = "Sacerdote" },
+    SHAMAN  = { en = "Shaman", ko = "주술사", zhCN = "萨满", zhTW = "薩滿", ja = "シャーマン", ru = "Шаман", de = "Schamane", fr = "Chaman", es = "Chamán" },
+    MAGE    = { en = "Mage", ko = "마법사", zhCN = "法师", zhTW = "法師", ja = "メイジ", ru = "Маг", de = "Magier", fr = "Mage", es = "Mago" },
+    WARLOCK = { en = "Warlock", ko = "흑마법사", zhCN = "术士", zhTW = "術士", ja = "ウォーロック", ru = "Чернокнижник", de = "Hexenmeister", fr = "Démoniste", es = "Brujo" },
+    DRUID   = { en = "Druid", ko = "드루이드", zhCN = "德鲁伊", zhTW = "德魯伊", ja = "ドルイド", ru = "Друид", de = "Druide", fr = "Druide", es = "Druida" },
+}
+
+local CLASS_ALIAS_TO_FILE = {}
+for classFile, names in pairs(CLASS_NAMES) do
+    CLASS_ALIAS_TO_FILE[classFile] = classFile
+    CLASS_ALIAS_TO_FILE[classFile:lower()] = classFile
+    for _, locName in pairs(names) do
+        CLASS_ALIAS_TO_FILE[locName] = classFile
+        CLASS_ALIAS_TO_FILE[locName:lower()] = classFile
+    end
+end
+
+local ROLE_NAMES = {
+    tank   = { en = "Tank", ko = "탱커", zhCN = "坦克", zhTW = "坦克", ja = "タンク", ru = "Танк", de = "Tank", fr = "Tank", es = "Tanque" },
+    healer = { en = "Healer", ko = "힐러", zhCN = "治疗", zhTW = "治療", ja = "ヒーラー", ru = "Хил", de = "Heiler", fr = "Soigneur", es = "Sanador" },
+    dps    = { en = "DPS", ko = "딜러", zhCN = "输出", zhTW = "輸出", ja = "DPS", ru = "ДД", de = "DD", fr = "DPS", es = "DPS" },
+}
+
+local ROLE_ALIAS = {
+    tank = "tank", t = "tank", ["탱"] = "tank", ["탱커"] = "tank",
+    healer = "healer", heal = "healer", h = "healer", ["힐"] = "healer", ["힐러"] = "healer",
+    dps = "dps", dd = "dps", damager = "dps", damage = "dps", ["딜"] = "dps", ["딜러"] = "dps",
+}
+
+local JOIN_WHISPER_FMT = {
+    en   = "Lv%d %s LFG, inv please!",
+    ko   = "%d레벨 %s 지원합니다, 초대 부탁드립니다!",
+    zhCN = "%d级 %s申请入队，求组！",
+    zhTW = "%d級 %s申請入隊，求組！",
+    ja   = "Lv%d %s希望です、招待お願いします！",
+    ru   = "%d ур. %s, готов в группу, инвайт пожалуйста!",
+    de   = "Stufe %d %s sucht Gruppe, bitte einladen!",
+    fr   = "Niv.%d %s dispo pour le groupe, invitation svp !",
+    es   = "Nv.%d %s disponible para el grupo, ¡invita por favor!",
+}
+
+local PublicAPI = _G.BayzUI_TranslatorAPI or {}
+_G.BayzUI_TranslatorAPI = PublicAPI
+ns.PublicAPI = PublicAPI
+
+function PublicAPI.DetectLanguage(text)
+    if not TranslationEngine.safeString(text) then return nil end
+    local probe = stripChatCodesForApi(text, true)
+    if probe == "" then
+        probe = stripChatCodesForApi(text, false)
+    end
+    if probe == "" then return nil end
+    return TranslationEngine.detectDominantScriptLang(probe)
+end
+
+function PublicAPI.TranslateLine(text, srcLang, dstLang)
+    if not TranslationEngine.safeString(text) then return nil end
+    local trimmed = trimFast(text)
+    if trimmed == "" then return nil end
+    local dst = normalizeApiDst(dstLang)
+        or (ns.ResolveTargetLanguageCode and ns.ResolveTargetLanguageCode())
+        or "ko"
+    local src = normalizeApiSrc(srcLang)
+    if src and sameLanguagePair(src, dst) then return nil end
+
+    local cacheKey = (src or "*") .. "\1" .. dst .. "\1" .. tostring(ns.customVersion or 0) .. "\1" .. trimmed
+    local hit, cachedVal = lruGet(cacheKey)
+    if hit then
+        if cachedVal == LRU_NIL then return nil end
+        return cachedVal
+    end
+
+    local clean = stripChatCodesForApi(trimmed, false)
+    if clean == "" then
+        lruPut(cacheKey, LRU_NIL)
+        return nil
+    end
+    if not src then
+        src = PublicAPI.DetectLanguage(trimmed)
+    end
+    if not src or sameLanguagePair(src, dst) then
+        lruPut(cacheKey, LRU_NIL)
+        return nil
+    end
+
+    local res = TranslationEngine.translateTokenSequence(clean, src, dst, { outgoing = true })
+    if not res or (res.found or 0) <= 0 then
+        lruPut(cacheKey, LRU_NIL)
+        return nil
+    end
+    local out = normalizeApiOutput(res.plain or "", dst)
+    if out == "" or squashComparable(out) == squashComparable(clean) then
+        lruPut(cacheKey, LRU_NIL)
+        return nil
+    end
+    lruPut(cacheKey, out)
+    return out
+end
+
+function PublicAPI.FormatJoinWhisper(targetLang, level, classNameOrFile, roleKey, extraText)
+    local dst = normalizeApiDst(targetLang) or "en"
+    local lvl = (not TranslationEngine.hasSecret(level)) and tonumber(level) or nil
+    lvl = floor(lvl or 1)
+    if lvl < 1 then lvl = 1 elseif lvl > 999 then lvl = 999 end
+
+    local classStr = ""
+    if TranslationEngine.safeString(classNameOrFile) then
+        local trimmedClass = trimFast(classNameOrFile)
+        local canonical = CLASS_ALIAS_TO_FILE[trimmedClass] or CLASS_ALIAS_TO_FILE[trimmedClass:lower()]
+        if canonical and CLASS_NAMES[canonical] then
+            classStr = CLASS_NAMES[canonical][dst] or CLASS_NAMES[canonical].en or trimmedClass
+        else
+            classStr = trimmedClass
+        end
+    end
+
+    local roleStr = ""
+    if TranslationEngine.safeString(roleKey) then
+        local rk = ROLE_ALIAS[trimFast(roleKey):lower()]
+        if rk and ROLE_NAMES[rk] then
+            roleStr = ROLE_NAMES[rk][dst] or ROLE_NAMES[rk].en or ""
+        end
+    end
+
+    local desc
+    if classStr ~= "" and roleStr ~= "" then
+        desc = classStr .. " " .. roleStr
+    elseif classStr ~= "" then
+        desc = classStr
+    elseif roleStr ~= "" then
+        desc = roleStr
+    else
+        desc = ROLE_NAMES.dps[dst] or "DPS"
+    end
+
+    local fmt = JOIN_WHISPER_FMT[dst] or JOIN_WHISPER_FMT.en
+    local msg = fmt:format(lvl, desc)
+    if TranslationEngine.safeString(extraText) then
+        local extra = trimFast(extraText)
+        if extra ~= "" then
+            msg = msg .. " (" .. extra .. ")"
+        end
+    end
+    return msg
+end
+
+function PublicAPI.ClearCache()
+    lruMap, lruHead, lruTail, lruCount = {}, nil, nil, 0
+end
+
+function PublicAPI.GetCacheStats()
+    return lruCount, LRU_CAPACITY
+end

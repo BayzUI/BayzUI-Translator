@@ -53,9 +53,11 @@ function TooltipCollector.populateGlossaryTable(tpl, nums)
     return (tpl:gsub("{(%d)}", function(i) return nums[tonumber(i)] or "?" end))
 end
 
+local find, sub = string.find, string.sub
 local STOP = {}
 for boxWidth in ("a an the of to and or in on by for with your you is are be it its this that from as at into"):gmatch("%S+") do STOP[boxWidth] = true end
 local fuzzyIndex, fuzzySize
+local fuzzyWords, fuzzyIds, fuzzySigs, fuzzyCount
 
 local KEYWORD = {}
 for boxWidth in ([[attack healing heal spell spells stamina strength agility intellect spirit mana health energy rage
@@ -65,6 +67,37 @@ for boxWidth in ([[attack healing heal spell spells stamina strength agility int
 
 function TooltipCollector.assembleFuzzy()
     fuzzyIndex, fuzzySize = {}, {}
+    if ns.GetTipDBFuzzyData then
+        fuzzyWords, fuzzyIds, fuzzySigs, fuzzyCount = ns.GetTipDBFuzzyData()
+        for i = 1, fuzzyCount do
+            local wStr = fuzzyWords[i]
+            local wLen, pos, n = #wStr, 1, 0
+            while pos <= wLen do
+                local sp = find(wStr, " ", pos, true)
+                local boxWidth
+                if sp then
+                    boxWidth = sub(wStr, pos, sp - 1)
+                    pos = sp + 1
+                else
+                    boxWidth = sub(wStr, pos)
+                    pos = wLen + 1
+                end
+                if boxWidth ~= "" then
+                    n = n + 1
+                    local itemList = fuzzyIndex[boxWidth]
+                    if itemList == nil then
+                        fuzzyIndex[boxWidth] = i
+                    elseif type(itemList) == "number" then
+                        fuzzyIndex[boxWidth] = { itemList, i }
+                    else
+                        itemList[#itemList + 1] = i
+                    end
+                end
+            end
+            fuzzySize[i] = n
+        end
+        return
+    end
     for i, recordEntry in ipairs(ns.TipDBFuzzy or {}) do
         local n = 0
         for boxWidth in recordEntry[1]:gmatch("%S+") do
@@ -78,24 +111,43 @@ function TooltipCollector.assembleFuzzy()
 end
 
 function TooltipCollector.findSimilar(lookupKey, target)
-    if not ns.TipDBFuzzy then return nil end
-    if not fuzzyIndex then TooltipCollector.assembleFuzzy() end
+    if not ns.GetTipDBFuzzyData and not ns.TipDBFuzzy then return nil end
     local words, nqVal = {}, 0
     for boxWidth in lookupKey:gmatch("[%a']+") do
         if #boxWidth > 1 and not STOP[boxWidth] and not words[boxWidth] then words[boxWidth] = true; nqVal = nqVal + 1 end
     end
     if nqVal < 4 then return nil end
+    if not fuzzyIndex then TooltipCollector.assembleFuzzy() end
     local sigParts = {}
     for pct in lookupKey:gmatch("#(%%?)") do sigParts[#sigParts + 1] = (pct == "%") and "p" or "n" end
     local sig = table.concat(sigParts, ",")
     local totalCount = {}
     for boxWidth in pairs(words) do
         local itemList = fuzzyIndex[boxWidth]
-        if itemList and #itemList <= 600 then
+        if type(itemList) == "number" then
+            totalCount[itemList] = (totalCount[itemList] or 0) + 1
+        elseif itemList and #itemList <= 600 then
             for _, i in ipairs(itemList) do totalCount[i] = (totalCount[i] or 0) + 1 end
         end
     end
     local best, bestScore = nil, 0
+    if fuzzyWords then
+        local getById = ns.GetTipDBTextById
+        for i, themeColor in pairs(totalCount) do
+            if themeColor >= 4 then
+                local score = themeColor / (nqVal + fuzzySize[i] - themeColor)
+                if score > bestScore and (fuzzySigs[i] or "") == sig and getById(fuzzyIds[i], target) then
+                    best, bestScore = i, score
+                end
+            end
+        end
+        if not best or bestScore < 0.85 then return nil end
+        local cand = {}
+        for boxWidth in fuzzyWords[best]:gmatch("%S+") do cand[boxWidth] = true end
+        for boxWidth in pairs(words) do if not cand[boxWidth] and KEYWORD[boxWidth] then return nil end end
+        for boxWidth in pairs(cand) do if not words[boxWidth] and KEYWORD[boxWidth] then return nil end end
+        return getById(fuzzyIds[best], target)
+    end
     for i, themeColor in pairs(totalCount) do
         if themeColor >= 4 then
             local score = themeColor / (nqVal + fuzzySize[i] - themeColor)
@@ -246,6 +298,9 @@ end
 local function knownKey(key, target)
     local entry = ns.TipText and ns.TipText[key]
     if entry and entry[target] then return true end
+    if ns.GetTipDBText then
+        return ns.GetTipDBText(key, target) ~= nil
+    end
     entry = ns.TipDBText and ns.TipDBText[key]
     return entry and entry[target] ~= nil
 end
@@ -269,8 +324,12 @@ local function knownName(text, target)
     local key = text:lower()
     local entry = (ns.TipNames or {})[key]
     if entry and entry[target] then return true end
-    entry = (ns.TipDBNames or {})[key]
-    if entry and entry[target] then return true end
+    if ns.GetTipDBName then
+        if ns.GetTipDBName(key, target) ~= nil then return true end
+    else
+        entry = (ns.TipDBNames or {})[key]
+        if entry and entry[target] then return true end
+    end
     local function covered(name)
         local result = ns.TranslateChatMessageLine(name, "en", target)
         return result and result.found > 0 and result.cover >= 100

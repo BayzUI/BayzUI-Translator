@@ -37,11 +37,8 @@ function ns.ShowReportCommentsPopup()
             icon = ICON,
             accent = ACCENT,
             text = tr,
-            title = { "미등록 표현 제보 링크", "Report Missing Expressions" },
-            prompt = L.commentsCopyTitle or {
-                "제보 페이지 주소입니다. 복사해서 댓글로 남겨 주세요! (Ctrl+C로 복사)",
-                "Copy the comments page link to report missing phrases! (Ctrl+C to copy)",
-            },
+            title = L.reportPopupTitle or "Report Missing Expressions",
+            prompt = L.reportPopupPrompt or L.commentsCopyTitle or "Copy this URL (Ctrl+C).",
         })
     elseif ns.OpenCopyableChatDialog then
         ns.OpenCopyableChatDialog(url, L.commentsCopyTitle)
@@ -51,6 +48,8 @@ end
 local function syncAll()
     if settingsWin then settingsWin:Refresh() end
     if canvasHandle and canvasHandle.Refresh then canvasHandle.Refresh() end
+    if ns.ChatInputBar and ns.ChatInputBar.UpdatePreview then ns.ChatInputBar.UpdatePreview() end
+    if ns.RefreshCustomDictionaryUI then ns.RefreshCustomDictionaryUI() end
 end
 ns.RefreshOptionsUI = syncAll
 
@@ -101,6 +100,16 @@ local function ensureWindow()
         return out
     end
 
+    local clearHistoryArmed = false
+    local function activeChannelCount()
+        local ch = ns.db and ns.db.chat and ns.db.chat.channels or {}
+        local n = 0
+        for _, kind in ipairs({ "public", "say", "guild", "group", "whisper" }) do
+            if ch[kind] ~= false then n = n + 1 end
+        end
+        return n
+    end
+
     settingsWin = lib.New({
         name = "BayzUITranslatorOptions",
         title = "BayzUI - Translator",
@@ -112,13 +121,124 @@ local function ensureWindow()
         onMove = function(p, rp, x, y)
             if ns.db then ns.db.optionsPoint = { p, rp, x, y } end
         end,
+        onHide = function() clearHistoryArmed = false end,
         tabs = {
             {
                 key = "chat",
-                text = { "번역·채팅", "Translation & Chat" },
+                text = function() return L.tabChat end,
                 sections = {
                     {
                         column = 1,
+                        text = function() return L.secQuickActions end,
+                        rows = {
+                            { kind = "note", key = "kpiStrip", lines = 2,
+                                tip = function() return L.kpiTip end,
+                                text = function()
+                                    local tgt = ns.ResolveTargetLanguageCode and ns.ResolveTargetLanguageCode() or "en"
+                                    local tgtLabel = (ns.TARGET_NAME and ns.TARGET_NAME[tgt]) or tgt
+                                    local outChip = "EN"
+                                    if ns.ChatInputBar and type(ns.ChatInputBar.GetTargetLanguage) == "function" then
+                                        local _, chip = ns.ChatInputBar.GetTargetLanguage()
+                                        if chip then outChip = chip end
+                                    end
+                                    local on = ns.db and ns.db.chat and ns.db.chat.enabled and true or false
+                                    local stateTxt = L[on and "stateOn" or "stateOff"] or (on and "ON" or "OFF")
+                                    local customN = ns.CountCustomWords and ns.CountCustomWords() or 0
+                                    local collN = ns.CountCollectedWords and ns.CountCollectedWords() or 0
+                                    local unkN = ns.CountUnknownChat and ns.CountUnknownChat() or 0
+                                    local histN = ns.CountChatHistory and ns.CountChatHistory() or 0
+                                    local line1 = (L.kpiLine1 or "Target: %s (Input: %s) · Auto: %s"):format(tgtLabel, outChip, stateTxt)
+                                    local line2 = (L.kpiLine2 or "Ch %d/5 · Dict %d (C:%d/Col:%d) · Unk %d · Hist %d/50"):format(
+                                        activeChannelCount(), customN + collN, customN, collN, unkN, histN)
+                                    return line1 .. "\n" .. line2
+                                end },
+                            { kind = "action", key = "btnToggleAuto",
+                                tone = "green",
+                                text = function()
+                                    local on = ns.db and ns.db.chat and ns.db.chat.enabled and true or false
+                                    return (L.btnToggleAutoState or "Auto-Translate: %s"):format(L[on and "stateOn" or "stateOff"] or (on and "ON" or "OFF"))
+                                end,
+                                tip = function() return L.btnToggleAutoTip end,
+                                run = function(w)
+                                    clearHistoryArmed = false
+                                    local on = not (ns.db and ns.db.chat and ns.db.chat.enabled and true or false)
+                                    if ns.OutgoingChatComposer and ns.OutgoingChatComposer.assignChatEnabled then
+                                        ns.OutgoingChatComposer.assignChatEnabled(on)
+                                    else
+                                        ns.db.chat.enabled = on
+                                    end
+                                    if w then w:Notice(L[on and "toggleOn" or "toggleOff"]) end
+                                end },
+                            { kind = "action", key = "btnQuickPhrasebook",
+                                text = function() return L.btnPhrasebook end,
+                                tip = function() return L.btnPhrasebookTip end,
+                                run = function()
+                                    clearHistoryArmed = false
+                                    if ns.TogglePhrasebook then ns.TogglePhrasebook() end
+                                end },
+                            { kind = "action", key = "btnQuickDict",
+                                text = function() return L.btnCustomDict end,
+                                tip = function() return L.btnCustomDictTip end,
+                                run = function()
+                                    clearHistoryArmed = false
+                                    if ns.ShowCustomDictionary then ns.ShowCustomDictionary() end
+                                end },
+                            { kind = "action", key = "btnTestTranslate",
+                                text = function() return L.btnTestTranslate end,
+                                button = function() return L.btnTestTranslateBtn end,
+                                tip = function() return L.btnTestTranslateTip end,
+                                run = function(w)
+                                    clearHistoryArmed = false
+                                    if ns.TestChat then
+                                        local res = ns.TestChat(L.testSampleText or "lfg wc need tank heal")
+                                        if w and res then w:Notice(res) end
+                                    end
+                                end },
+                            { kind = "action", key = "btnClearHistory", tone = "red",
+                                text = function() return L.btnClearHistory end,
+                                button = function() return clearHistoryArmed and (L.dictDelConfirm or "Sure?") or (L.btnClearHistoryBtn or "Clear") end,
+                                tip = function() return L.btnClearHistoryTip end,
+                                run = function(w)
+                                    if not clearHistoryArmed then
+                                        clearHistoryArmed = true
+                                        if w then w:Notice(L.btnClearHistoryConfirm) end
+                                        return
+                                    end
+                                    clearHistoryArmed = false
+                                    local removed = ns.ClearChatHistory and ns.ClearChatHistory() or 0
+                                    if w then w:Notice((L.historyCleared or "Cleared %d saved chat history lines."):format(removed)) end
+                                end },
+                        },
+                    },
+                    {
+                        column = 1,
+                        text = function() return L.secLangs end,
+                        rows = {
+                            { kind = "multi", key = "langs", columns = 2,
+                                options = langMultiOptions,
+                                get = function(code)
+                                    local same = ns.SAME_SOURCE[ns.ResolveTargetLanguageCode()]
+                                    if code == same then return false end
+                                    return ns.db.chat.langs[code] and true or false
+                                end,
+                                set = function(code, on)
+                                    local same = ns.SAME_SOURCE[ns.ResolveTargetLanguageCode()]
+                                    if code ~= same then ns.db.chat.langs[code] = on and true or false end
+                                end },
+                        },
+                    },
+                    {
+                        column = 1,
+                        text = function() return L.secChannels end,
+                        rows = {
+                            { kind = "multi", key = "channels", columns = 2,
+                                options = channelMultiOptions,
+                                get = function(kind) return ns.db.chat.channels[kind] ~= false end,
+                                set = function(kind, on) ns.db.chat.channels[kind] = on and true or false end },
+                        },
+                    },
+                    {
+                        column = 2,
                         text = function() return L.secChat end,
                         rows = {
                             { kind = "choice", key = "target", list = true, text = function() return L.secTarget end,
@@ -133,11 +253,7 @@ local function ensureWindow()
                                 get = function() return ns.db.chat.inline and true or false end,
                                 set = function(v) ns.db.chat.inline = v end },
                             { kind = "number", key = "minCover",
-                                text = function()
-                                    local raw = L.optCover and L.optCover:format(ns.db.chat.minCover or 40) or ""
-                                    return raw:gsub("%s*:?%s*%d+%%.*$", "") ~= "" and raw:gsub("%s*:?%s*%d+%%.*$", "")
-                                        or tr("최소 단어 일치율", "Minimum coverage")
-                                end,
+                                text = function() return L.optCoverLabel end,
                                 tip = function() return L.chatNote end,
                                 min = 0, max = 100, step = 10, bigStep = 20,
                                 get = function() return ns.db.chat.minCover or 40 end,
@@ -156,38 +272,42 @@ local function ensureWindow()
                                 get = function() return ns.db.chat.playerTip ~= false end,
                                 set = function(v) ns.db.chat.playerTip = v end },
                             { kind = "toggle", key = "saveHistory",
-                                text = { "대화 기록 복원 (/reload)", "Restore Chat History (/reload)" },
-                                tip = { "재접속·/reload 후에도 최근 채팅 기록(최대 50줄)을 복원해 표시합니다.", "Restores up to 50 recent non-whisper chat lines across /reload." },
+                                text = function() return L.optSaveHistory end,
+                                tip = function() return L.optSaveHistoryTip end,
                                 get = function() return ns.db.chat.saveHistory ~= false end,
                                 set = function(v) ns.db.chat.saveHistory = v end },
-                        },
-                    },
-                    {
-                        column = 2,
-                        text = function() return L.secLangs .. " · " .. L.secChannels end,
-                        rows = {
-                            { kind = "multi", key = "langs", columns = 2,
-                                options = langMultiOptions,
-                                get = function(code)
-                                    local same = ns.SAME_SOURCE[ns.ResolveTargetLanguageCode()]
-                                    if code == same then return false end
-                                    return ns.db.chat.langs[code] and true or false
-                                end,
-                                set = function(code, on)
-                                    local same = ns.SAME_SOURCE[ns.ResolveTargetLanguageCode()]
-                                    if code ~= same then ns.db.chat.langs[code] = on and true or false end
+                            { kind = "toggle", key = "inputBar",
+                                text = function() return L.optInputBar end,
+                                tip = function() return L.optInputBarTip end,
+                                get = function() return ns.db.chat.inputBar ~= false end,
+                                set = function(v)
+                                    ns.db.chat.inputBar = v
+                                    if ns.ChatInputBar and ns.ChatInputBar.SyncVisibility then
+                                        ns.ChatInputBar.SyncVisibility()
+                                    end
                                 end },
-                            { kind = "multi", key = "channels", columns = 2,
-                                options = channelMultiOptions,
-                                get = function(kind) return ns.db.chat.channels[kind] ~= false end,
-                                set = function(kind, on) ns.db.chat.channels[kind] = on and true or false end },
+                            { kind = "number", key = "inputBarAlpha",
+                                text = function() return L.optInputBarAlpha end,
+                                tip = function() return L.optInputBarAlphaTip end,
+                                min = 30, max = 100, step = 5, bigStep = 10,
+                                get = function()
+                                    local a = ns.db and ns.db.chat and tonumber(ns.db.chat.inputBarAlpha) or 0.95
+                                    return math.floor(a * 100 + 0.5)
+                                end,
+                                format = function(v) return tostring(v) .. "%" end,
+                                set = function(v)
+                                    ns.db.chat.inputBarAlpha = v / 100
+                                    if ns.ChatInputBar and ns.ChatInputBar.ApplyOpacity then
+                                        ns.ChatInputBar.ApplyOpacity()
+                                    end
+                                end },
                         },
                     },
                 },
             },
             {
                 key = "tools",
-                text = { "사전·도구·제보", "Dictionary, Tools & Report" },
+                text = function() return L.tabTools end,
                 sections = {
                     {
                         column = 1,
@@ -205,6 +325,14 @@ local function ensureWindow()
                                     ns.db.minimap.show = v
                                     if ns.UpdateMinimapButton then ns.UpdateMinimapButton() end
                                 end },
+                            { kind = "action", key = "btnPhrasebook",
+                                text = function() return L.btnPhrasebook end,
+                                tip = function() return L.btnPhrasebookTip end,
+                                run = function() if ns.TogglePhrasebook then ns.TogglePhrasebook() end end },
+                            { kind = "action", key = "btnCustomDict",
+                                text = function() return L.btnCustomDict end,
+                                tip = function() return L.btnCustomDictTip end,
+                                run = function() if ns.ShowCustomDictionary then ns.ShowCustomDictionary() end end },
                             { kind = "action", key = "btnUnknown", text = function() return L.btnUnknown end,
                                 run = function() if ns.ShowUnknownChat then ns.ShowUnknownChat() end end },
                             { kind = "action", key = "btnCollected", text = function() return L.btnCollected end,
@@ -217,16 +345,17 @@ local function ensureWindow()
                     },
                     {
                         column = 2,
-                        text = { "제보·초기화·후원", "Report, Reset & Support" },
+                        text = function() return L.secReportReset end,
                         rows = {
                             { kind = "action", key = "reportUrl", tone = "green",
-                                text = { "미등록 표현 제보 페이지 링크 복사", "Copy CurseForge Report Page Link" },
-                                tip = { "미등록 표현 제보용 댓글 페이지 주소를 복사 창으로 엽니다.", "Opens the comments page link for reporting untranslated expressions." },
+                                text = function() return L.btnReportUrl end,
+                                tip = function() return L.btnReportUrlTip end,
                                 run = function() ns.ShowReportCommentsPopup() end },
                             { kind = "action", key = "resetPos", tone = "steel",
                                 text = function() return L.resetIconPos end,
                                 run = function(w)
                                     ns.db.optionsPoint = nil
+                                    if ns.ResetCustomDictionaryPosition then ns.ResetCustomDictionaryPosition() end
                                     if ns.ResetMinimapButton then ns.ResetMinimapButton() end
                                     if w then w:ResetPlace() end
                                 end },
@@ -277,6 +406,10 @@ SlashCmdList.BAYZUITRANSLATOR = function(raw)
         ns.ShowReportCommentsPopup()
         return
     end
+    if rawMessage == "phrase" or rawMessage == "phrases" or rawMessage == "상용구" then
+        if ns.TogglePhrasebook then ns.TogglePhrasebook() end
+        return
+    end
     local cmd, rest = rawMessage:match("^(%S+)%s*(.-)$")
     if (cmd == "미등록" or cmd == "unknown") and rest:match("^%d*$") then
         if ns.ShowUnknownChat then ns.ShowUnknownChat(tonumber(rest)) end
@@ -321,9 +454,9 @@ function SettingsDialog.registerPanel()
             text = tr,
             desc = function() return L.panelDesc or "Translates foreign chat using a built-in WoW dictionary." end,
             openText = function() return L.panelBtn or ((SETTINGS or "Settings") .. " (/bztr)") end,
-            mainText = function() return L.btnUnknown or tr("미등록 표현 보기", "Unknown Phrases") end,
+            mainText = function() return L.btnPhrasebookShort or "Quick Phrasebook" end,
             onOpen = function() ns.ToggleOptions() end,
-            onMain = function() if ns.ShowUnknownChat then ns.ShowUnknownChat() end end,
+            onMain = function() if ns.TogglePhrasebook then ns.TogglePhrasebook() end end,
             hint = function() return L.panelHint or "Type /bztr in chat to open settings." end,
         })
     end

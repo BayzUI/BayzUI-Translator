@@ -20,7 +20,9 @@ local LINK_UNKNOWN = "unknown"
 
 local LINK_COMMENTS = "comments"
 local ADDON_LINK_HEAD = "addon:BayzUI-Translator:"
-local ADDON_LINK_PATTERN = "^addon:BayzUI%-ChatTranslator:(%a+):(%d+)"
+local LEGACY_LINK_HEAD = "addon:BayzUI-ChatTranslator:"
+local ADDON_LINK_PATTERN = "^addon:BayzUI%-Translator:(%a+):(%d+)"
+local LEGACY_LINK_PATTERN = "^addon:BayzUI%-ChatTranslator:(%a+):(%d+)"
 local useAddonLinks = type(EventRegistry) == "table" and type(EventRegistry.RegisterCallback) == "function"
 
 function ChatStreamFilter.linkCode(action, id)
@@ -42,6 +44,8 @@ function ChatStreamFilter.parseLink(link)
     if not safeString(link) then return nil end
     local action, id = link:match(ADDON_LINK_PATTERN)
     if action then return action, tonumber(id), false end
+    action, id = link:match(LEGACY_LINK_PATTERN)
+    if action then return action, tonumber(id), false end
     id = link:match("^wctcopy:(%d+)")
     if id then return "copy", tonumber(id), true end
     id = link:match("^wct:(%d+)")
@@ -52,14 +56,20 @@ end
 function ChatStreamFilter.hasRetiredLink(msg)
     return msg:find("|Hwct:", 1, true) ~= nil or msg:find("|Hwctcopy:", 1, true) ~= nil
         or msg:find("|H" .. ADDON_LINK_HEAD .. "copy:", 1, true) ~= nil
+        or msg:find("|H" .. LEGACY_LINK_HEAD .. "copy:", 1, true) ~= nil
 end
 
 function ChatStreamFilter.hasOwnLink(msg)
-    return msg:find("|H" .. ADDON_LINK_HEAD, 1, true) ~= nil or ChatStreamFilter.hasRetiredLink(msg)
+    return msg:find("|H" .. ADDON_LINK_HEAD, 1, true) ~= nil
+        or msg:find("|H" .. LEGACY_LINK_HEAD, 1, true) ~= nil
+        or ChatStreamFilter.hasRetiredLink(msg)
 end
 
 function ChatStreamFilter.findLinkId(text)
-    return text:match("|Haddon:BayzUI%-ChatTranslator:%a+:(%d+)") or text:match("|Hwctcopy:(%d+)") or text:match("|Hwct:(%d+)")
+    return text:match("|Haddon:BayzUI%-Translator:%a+:(%d+)")
+        or text:match("|Haddon:BayzUI%-ChatTranslator:%a+:(%d+)")
+        or text:match("|Hwctcopy:(%d+)")
+        or text:match("|Hwct:(%d+)")
 end
 
 local NAMED_COLOR = "|cn[%w_]+:"
@@ -202,14 +212,15 @@ function ChatStreamFilter.processIncomingEntry(msg, author, event, guid)
     if savedDB.chat.skipSelf and type(author) == "string" and author ~= "" then
         if isOwnSender(author, guid) then return end
     end
-    local lang = detectDominantScriptLang(ChatStreamFilter.detectText(msg))
+    local detectedText = ChatStreamFilter.detectText(msg)
+    local lang = detectDominantScriptLang(detectedText)
     if not lang then return end
     local targetKey = ns.ResolveTargetLanguageCode()
     local own = NATIVE_LATIN_WORDS[ns.SAME_SOURCE[targetKey]] or NATIVE_LATIN_WORDS[ns.CLIENT_TARGET]
 
     local spanish = lang == "es" and own and own ~= NATIVE_LATIN_WORDS.es
     if own and (lang == "en" or spanish) then
-        local text = ChatStreamFilter.detectText(msg)
+        local text = detectedText
         if not spanish and (text:find(NATIVE_LATIN_MARK) or text:find(NATIVE_LATIN_SIGN)) then return end
         local hits, strong, words, esWords = 0, 0, 0, 0
         for word in text:lower():gmatch("[%a\192-\244][%a\128-\244]*") do
@@ -223,7 +234,7 @@ function ChatStreamFilter.processIncomingEntry(msg, author, event, guid)
         if esWords == 0 and (hits >= 2 or (strong >= 1 and words <= 3)) then return end
     end
 
-    local clean = ChatStreamFilter.detectText(msg):gsub("||", "|")
+    local clean = detectedText:gsub("||", "|")
     local greenVal = translateTokenSequence(clean, lang, targetKey)
 
     if own and lang == "en" and (greenVal.foreignFound == 0 or greenVal.cover < (savedDB.chat.minCover or 40)) then
@@ -253,7 +264,7 @@ function ChatStreamFilter.processIncomingEntry(msg, author, event, guid)
     local id = ChatStreamFilter.newEntry(plainText, lang, author)
     entryList[id].gloss = greenVal
     entryList[id].glossTarget = targetKey
-    entryList[id].glossText = ChatStreamFilter.detectText(msg):gsub("||", "|")
+    entryList[id].glossText = clean
     if ns.RecordUnknownChat then ns.RecordUnknownChat(plainText, lang, greenVal) end
     local body = savedDB.chat.hoverAll and ChatStreamFilter.injectHoverLinks(msg, id) or msg
     local tag = ""
@@ -339,19 +350,23 @@ end
 function ChatStreamFilter.handleChatMessageEvent(self, event, msg, author, ...)
 
     if not safeString(msg) or hasSecret(author) or (author ~= nil and type(author) ~= "string") then return false end
+    local activeCfg = ns.db and ns.db.chat
+    if not activeCfg or not activeCfg.enabled then return false end
     local lineID = select(9, ...)
     local senderGUID = select(10, ...)
 
     if hasSecret(lineID) or type(lineID) ~= "number" or lineID <= 0 then lineID = nil end
     local outputList, separate
-    local activeCfg = ns.db and ns.db.chat
-    local settings = activeCfg and table.concat({tostring(ns.ResolveTargetLanguageCode()), tostring(activeCfg.enabled), tostring(activeCfg.inline),
-        tostring(activeCfg.minCover), tostring(activeCfg.tag), tostring(activeCfg.hoverAll), tostring(activeCfg.skipSelf),
-        tostring(activeCfg.langs.ko), tostring(activeCfg.langs.zh), tostring(activeCfg.langs.ja), tostring(activeCfg.langs.ru), tostring(activeCfg.langs.en), tostring(activeCfg.langs.es), tostring(activeCfg.langs.de), tostring(activeCfg.langs.fr),
-        tostring(ns.customVersion or 0),
-        tostring((activeCfg.channels or {}).public), tostring((activeCfg.channels or {}).say),
-        tostring((activeCfg.channels or {}).guild), tostring((activeCfg.channels or {}).group),
-        tostring((activeCfg.channels or {}).whisper)}, ":")
+    local settings
+    if lineID then
+        settings = table.concat({tostring(ns.ResolveTargetLanguageCode()), tostring(activeCfg.enabled), tostring(activeCfg.inline),
+            tostring(activeCfg.minCover), tostring(activeCfg.tag), tostring(activeCfg.hoverAll), tostring(activeCfg.skipSelf),
+            tostring(activeCfg.langs.ko), tostring(activeCfg.langs.zh), tostring(activeCfg.langs.ja), tostring(activeCfg.langs.ru), tostring(activeCfg.langs.en), tostring(activeCfg.langs.es), tostring(activeCfg.langs.de), tostring(activeCfg.langs.fr),
+            tostring(ns.customVersion or 0),
+            tostring((activeCfg.channels or {}).public), tostring((activeCfg.channels or {}).say),
+            tostring((activeCfg.channels or {}).guild), tostring((activeCfg.channels or {}).group),
+            tostring((activeCfg.channels or {}).whisper)}, ":")
+    end
     local cached = lineID and lineCache[lineID]
     if cached and cached.msg == msg and cached.author == author and cached.event == event and cached.settings == settings then
         outputList, separate = cached[1], cached[2]
@@ -359,7 +374,9 @@ function ChatStreamFilter.handleChatMessageEvent(self, event, msg, author, ...)
         local isCallOk, optionRef, sep = pcall(ChatStreamFilter.processIncomingEntry, msg, author, event, senderGUID)
         if not isCallOk then ChatStreamFilter.noteError(optionRef) optionRef, sep = nil, nil end
         outputList, separate = optionRef, sep
-        ChatStreamFilter.cacheLine(lineID, { outputList, separate, msg = msg, author = author, event = event, settings = settings })
+        if lineID then
+            ChatStreamFilter.cacheLine(lineID, { outputList, separate, msg = msg, author = author, event = event, settings = settings })
+        end
     end
     if not outputList then return false end
     if separate then ChatStreamFilter.queueSeparate(self, outputList, separate) end
@@ -571,12 +588,25 @@ function ns.OpenCopyableChatDialog(text, title, hint, keepOpen)
         copy:SetScript("OnDragStart", copy.StartMoving)
         copy:SetScript("OnDragStop", copy.StopMovingOrSizing)
 
+        local headerBand = copy:CreateTexture(nil, "BACKGROUND")
+        headerBand:SetPoint("TOPLEFT", copy, "TOPLEFT", 1, -1)
+        headerBand:SetPoint("TOPRIGHT", copy, "TOPRIGHT", -1, -1)
+        headerBand:SetHeight(34)
+        headerBand:SetColorTexture(0.090, 0.129, 0.165, 0.98)
+
+        local headerLine = copy:CreateTexture(nil, "BORDER")
+        headerLine:SetPoint("TOPLEFT", copy, "TOPLEFT", 1, -35)
+        headerLine:SetPoint("TOPRIGHT", copy, "TOPRIGHT", -1, -35)
+        headerLine:SetHeight(2)
+        headerLine:SetColorTexture(0.478, 0.855, 0.831, 0.85)
+
         copy.title = copy:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-        copy.title:SetPoint("TOP", 0, -18)
+        copy.title:SetPoint("TOP", 0, -10)
         copy.title:SetTextColor(0.478, 0.855, 0.831)
+        if ns.Skin and ns.Skin.Header then ns.Skin.Header(copy, headerLine, headerBand) end
 
         copy.hint = copy:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-        copy.hint:SetPoint("TOP", copy.title, "BOTTOM", 0, -6)
+        copy.hint:SetPoint("TOP", copy, "TOP", 0, -40)
         copy.hint:SetWidth(500)
         copy.hint:SetTextColor(0.929, 0.957, 0.969)
         copy.hint:Hide()
@@ -663,24 +693,27 @@ function ns.OpenCopyableChatDialog(text, title, hint, keepOpen)
         local close = CreateFrame("Button", nil, copy, BackdropTemplateMixin and "BackdropTemplate" or nil)
         close:SetSize(22, 22)
         close:SetPoint("TOPRIGHT", copy, "TOPRIGHT", -6, -6)
+        local dismissTxt = close:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+        dismissTxt:SetPoint("CENTER")
+        dismissTxt:SetText("X")
+        dismissTxt:SetTextColor(1, 1, 1)
+        close.label = dismissTxt
         if close.SetBackdrop then
             ns.UIKit:ApplyBackdrop(close, 1, 1)
             close:SetBackdropColor(0.114, 0.157, 0.192, 0.96)
             close:SetBackdropBorderColor(0.204, 0.298, 0.357, 1)
-            if ns.Skin then ns.Skin.Button(close, "red") end
         end
-        local dismissTxt = close:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-        dismissTxt:SetPoint("CENTER")
-        dismissTxt:SetText("X")
-        dismissTxt:SetTextColor(0.929, 0.957, 0.969)
-        close:SetScript("OnEnter", function(self)
-            if self.SetBackdropColor then
+        if ns.Skin and ns.Skin.Button then ns.Skin.Button(close, "red") end
+        local look = rawget(_G, "BayzUILook")
+        if look and look.ControlIcon then look.ControlIcon(close, "close", 12, dismissTxt, true) end
+        close:HookScript("OnEnter", function(self)
+            if not self.__bzSkinFace and self.SetBackdropColor then
                 self:SetBackdropColor(0.17, 0.26, 0.30, 1)
                 self:SetBackdropBorderColor(0.478, 0.855, 0.831, 1)
             end
         end)
-        close:SetScript("OnLeave", function(self)
-            if self.SetBackdropColor then
+        close:HookScript("OnLeave", function(self)
+            if not self.__bzSkinFace and self.SetBackdropColor then
                 self:SetBackdropColor(0.114, 0.157, 0.192, 0.96)
                 self:SetBackdropBorderColor(0.204, 0.298, 0.357, 1)
             end
@@ -741,7 +774,8 @@ local function clickTime() return GetTime and GetTime() or 0 end
 function ChatStreamFilter.onRegistryItemRef(...)
     for index = 1, select("#", ...) do
         local value = select(index, ...)
-        if safeString(value) and value:find(ADDON_LINK_HEAD, 1, true) == 1 then
+        if safeString(value) and (value:find(ADDON_LINK_HEAD, 1, true) == 1
+            or value:find(LEGACY_LINK_HEAD, 1, true) == 1) then
             if ChatStreamFilter.activateLink(value) then
                 lastHandledLink, lastHandledAt = value, clickTime()
             end
@@ -832,6 +866,28 @@ function ChatStreamFilter.recordHistoryLine(text, r, g, b)
     while #list > HISTORY_MAX do table.remove(list, 1) end
 end
 
+function ns.CountChatHistory()
+    local store = ns.db and ns.db.chatHistory
+    if type(store) ~= "table" then return 0 end
+    local list = store[ChatStreamFilter.historyKey()]
+    return type(list) == "table" and #list or 0
+end
+
+function ns.ClearChatHistory()
+    local removed = 0
+    if ns.db and type(ns.db.chatHistory) == "table" then
+        for _, list in pairs(ns.db.chatHistory) do
+            if type(list) == "table" then removed = removed + #list end
+        end
+        ns.db.chatHistory = {}
+    end
+    local msgFmt = (ns.L and ns.L.historyCleared) or "Cleared %d saved chat history lines."
+    if DEFAULT_CHAT_FRAME and DEFAULT_CHAT_FRAME.AddMessage then
+        DEFAULT_CHAT_FRAME:AddMessage("|cff7ADAD4[BayzUI - Translator]|r " .. msgFmt:format(removed))
+    end
+    return removed
+end
+
 function ChatStreamFilter.restoreHistory()
     if not (ns.db and ns.db.chat and ns.db.chat.saveHistory ~= false) then return 0 end
     local store = ns.db.chatHistory
@@ -850,9 +906,7 @@ function ChatStreamFilter.restoreHistory()
     end
     if #valid == 0 then return 0 end
     restoringHistory = true
-    local header = (GetLocale and GetLocale() == "koKR")
-        and "|cff7ADAD4--- 이전 대화 기록 복원 ---|r"
-        or "|cff7ADAD4--- Restored Chat History ---|r"
+    local header = "|cff7ADAD4" .. (L.historyRestoredHeader or "--- Restored Chat History ---") .. "|r"
     pcall(frame.AddMessage, frame, header, 0.55, 0.78, 0.78)
     for i = 1, #valid do
         local row = valid[i]
@@ -894,72 +948,91 @@ end
 function ns.PrintStatus()
     local stateEntry = ns.status
     local lineList = {}
-    local anchorTarget = function(s)
+    local emit = function(s)
         lineList[#lineList + 1] = ChatStreamFilter.cleanCodes(s)
         DEFAULT_CHAT_FRAME:AddMessage("|cff7ADAD4[BayzUI - Translator]|r " .. s)
     end
     local getMetadata = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
     local okMeta, version = false, nil
     if type(getMetadata) == "function" then okMeta, version = pcall(getMetadata, ADDON or "BayzUI-Translator", "Version") end
-    anchorTarget("version=" .. tostring(okMeta and version or "unknown"))
+    local tgt = ns.ResolveTargetLanguageCode and ns.ResolveTargetLanguageCode() or "?"
+    local chCount = 0
+    for _, kind in ipairs({ "public", "say", "guild", "group", "whisper" }) do
+        if not (ns.db and ns.db.chat and ns.db.chat.channels and ns.db.chat.channels[kind] == false) then
+            chCount = chCount + 1
+        end
+    end
+    local customN = ns.CountCustomWords and ns.CountCustomWords() or 0
+    local collN = ns.CountCollectedWords and ns.CountCollectedWords() or 0
+    local unkN = ns.CountUnknownChat and ns.CountUnknownChat() or 0
+    local histN = ns.CountChatHistory and ns.CountChatHistory() or 0
+    local enabledStr = (ns.db and ns.db.chat and ns.db.chat.enabled) and "ON" or "OFF"
+
+    emit(("=== Status v%s | %s | Target: %s (cfg=%s, client=%s) ==="):format(
+        tostring(okMeta and version or "unknown"),
+        enabledStr, tostring(tgt), tostring(ns.db and ns.db.target), tostring(GetLocale and GetLocale() or "?")))
+    emit(("Channels: %d/5 | Custom: %d | Collected: %d | Unknown: %d | History: %d/50"):format(
+        chCount, customN, collN, unkN, histN))
+    emit(("Seen: %d | Tagged: %d | Method: %s | Events: %s | Links: %s"):format(
+        stateEntry.seen or 0, stateEntry.tagged or 0, tostring(stateEntry.method),
+        tostring(stateEntry.filterEvents), tostring(stateEntry.linkMode)))
     if GetBuildInfo then
-        local version, build, _, interface = GetBuildInfo()
-        anchorTarget("clientVersion=" .. tostring(version) .. " build=" .. tostring(build) .. " interface=" .. tostring(interface))
+        local cVer, build, _, interface = GetBuildInfo()
+        emit(("Client: %s (build %s, interface %s)"):format(tostring(cVer), tostring(build), tostring(interface)))
     end
-    anchorTarget("db=" .. tostring(ns.db ~= nil) .. "  enabled=" .. tostring(ns.db and ns.db.chat.enabled)
-        .. "  method=" .. stateEntry.method .. "  filterEvents=" .. stateEntry.filterEvents)
-    anchorTarget("seen=" .. stateEntry.seen .. "  tagged=" .. stateEntry.tagged .. "  target=" .. tostring(ns.ResolveTargetLanguageCode())
-        .. " (setting=" .. tostring(ns.db and ns.db.target) .. ", client=" .. tostring(GetLocale()) .. ")")
-    anchorTarget("ChatFrame_AddMessageEventFilter=" .. type(ChatFrame_AddMessageEventFilter)
-        .. "  ChatFrameUtil=" .. type(ChatFrameUtil) .. "  SetItemRef=" .. type(SetItemRef)
-        .. "  links=" .. tostring(stateEntry.linkMode) .. "  EventRegistry=" .. type(EventRegistry))
+    emit("APIs: Filter=" .. type(ChatFrame_AddMessageEventFilter)
+        .. " ChatFrameUtil=" .. type(ChatFrameUtil)
+        .. " SetItemRef=" .. type(SetItemRef)
+        .. " EventRegistry=" .. type(EventRegistry))
     local sample = "lfg RF Quest"
-    anchorTarget("test: \"" .. sample .. "\" -> " .. tostring(detectDominantScriptLang(sample)))
-    if ns.playerLookupStatus then
-        anchorTarget("who=" .. tostring(ns.playerLookupStatus.state) .. "  detail=" .. tostring(ns.playerLookupStatus.detail))
-        anchorTarget("SendWho=" .. type(SendWho) .. "  C_FriendList=" .. type(C_FriendList)
-            .. "  GetWhoInfo=" .. type(GetWhoInfo))
-    end
+    emit("Probe: \"" .. sample .. "\" -> " .. tostring(detectDominantScriptLang(sample)))
     if ns.playerLookupStatus then
         local who = ns.playerLookupStatus
-        anchorTarget("whoMode=" .. tostring(who.mode) .. " requestSource=" .. tostring(who.requestSource)
-            .. " clicks=" .. tostring(who.clicks or 0))
-        anchorTarget("whoPending=" .. tostring(who.pending)
-            .. " pendingAge=" .. tostring(who.pendingAge) .. " nextDelay=" .. tostring(who.nextDelay))
-        anchorTarget("whoQuery=" .. tostring(who.query) .. " whoEvents=" .. tostring(who.events or 0)
-            .. " whoResults=" .. tostring(who.resultCount))
-        anchorTarget("socialLoad=" .. tostring(who.socialLoad) .. " readError=" .. tostring(who.readError))
-        if who.firstResult then anchorTarget("firstWhoResult=" .. who.firstResult) end
+        emit(("Who: state=%s mode=%s src=%s clicks=%d events=%d results=%s"):format(
+            tostring(who.state), tostring(who.mode), tostring(who.requestSource),
+            tonumber(who.clicks) or 0, tonumber(who.events) or 0, tostring(who.resultCount)))
+        if who.detail or who.readError then
+            emit(("Who detail: %s | err=%s"):format(tostring(who.detail), tostring(who.readError)))
+        end
+        if who.firstResult then emit("Who first: " .. tostring(who.firstResult)) end
     end
-    if C_FriendList then
-        anchorTarget("C.SendWho=" .. type(C_FriendList.SendWho) .. " C.GetWhoInfo=" .. type(C_FriendList.GetWhoInfo)
-            .. " C.GetNumWhoResults=" .. type(C_FriendList.GetNumWhoResults))
-        anchorTarget("SetWhoToUI=" .. type(SetWhoToUI) .. " C.SetWhoToUI=" .. type(C_FriendList.SetWhoToUI)
-            .. " C.SetWhoToUi=" .. type(C_FriendList.SetWhoToUi))
-    end
-    if stateEntry.lastError then anchorTarget("|cffff6666error:|r " .. stateEntry.lastError) end
-    ns.OpenCopyableChatDialog(table.concat(lineList, "\n"), (ns.L and ns.L.statusCopyTitle) or (GetLocale and GetLocale() == "koKR" and "상태 정보 전체 복사: Ctrl+C" or "Copy all status information: Ctrl+C"))
+    if stateEntry.lastError then emit("|cffff6666error:|r " .. stateEntry.lastError) end
+    ns.OpenCopyableChatDialog(table.concat(lineList, "\n"), L.statusCopyTitle or "Copy all status information: Ctrl+C")
 end
 
 function ns.TestChat(text)
-    local anchorTarget = function(s) DEFAULT_CHAT_FRAME:AddMessage("|cff7ADAD4[BayzUI - Translator]|r " .. s:gsub("|", "||")) end
-
-    text = text:gsub("||", "|")
+    local emit = function(s) DEFAULT_CHAT_FRAME:AddMessage("|cff7ADAD4[BayzUI - Translator]|r " .. tostring(s):gsub("|", "||")) end
+    text = tostring(text or ""):gsub("||", "|")
 
     local isCallOk, output = pcall(ChatStreamFilter.processIncomingEntry, text, "Tester", "CHAT_MSG_SAY")
-    anchorTarget("out=" .. tostring(isCallOk and output or ("error: " .. tostring(output))))
-
-    if isCallOk and type(output) == "string" then DEFAULT_CHAT_FRAME:AddMessage("|cff7ADAD4[BayzUI - Translator]|r " .. output) end
+    emit("out=" .. tostring(isCallOk and output or ("error: " .. tostring(output))))
+    if isCallOk and type(output) == "string" then
+        DEFAULT_CHAT_FRAME:AddMessage("|cff7ADAD4[BayzUI - Translator]|r " .. output)
+    end
     local lang = detectDominantScriptLang(ChatStreamFilter.detectText(text))
-    if not lang then anchorTarget("언어를 감지하지 못했습니다.");return end
-    local greenVal = translateTokenSequence(ChatStreamFilter.detectText(text), lang, ns.ResolveTargetLanguageCode())
+    if not lang then
+        local msg = L.testNoLang or "Could not detect language."
+        emit(msg)
+        return msg
+    end
+    local target = ns.ResolveTargetLanguageCode()
+    local greenVal = translateTokenSequence(ChatStreamFilter.detectText(text), lang, target)
     local activeCfg = ns.db.chat
-    local reason = not activeCfg.enabled and "채팅 번역 꺼짐" or not activeCfg.langs[lang] and "원문 언어 제외"
-        or ns.SAME_SOURCE[ns.ResolveTargetLanguageCode()] == lang and "번역 대상과 같은 언어"
-        or not activeCfg.inline and "풀이 표시 꺼짐" or greenVal.found == 0 and "인식한 표현 없음"
-        or greenVal.cover < (activeCfg.minCover or 40) and "인식률 부족" or "풀이 표시 조건 충족"
-    anchorTarget(("감지=%s / 인식률=%d%% / 기준=%d%% / %s"):format(lang,greenVal.cover,activeCfg.minCover or 40,reason))
-    anchorTarget(greenVal.plain)
+    local reason = not activeCfg.enabled and (L.testOff or "Chat translation OFF")
+        or not activeCfg.langs[lang] and (L.testLangExcluded or "Source language excluded")
+        or ns.SAME_SOURCE[target] == lang and (L.testSameLang or "Same as target language")
+        or not activeCfg.inline and (L.testInlineOff or "Inline gloss OFF")
+        or greenVal.found == 0 and (L.testNoTerms or "No recognized terms")
+        or greenVal.cover < (activeCfg.minCover or 40) and (L.testLowCover or "Below min coverage")
+        or (L.testReady or "Ready to display")
+    local summary = (L.testSummaryFmt or "lang=%s | cover=%d%% (min %d%%) | %s"):format(
+        lang, greenVal.cover or 0, activeCfg.minCover or 40, reason)
+    emit(summary)
+    if greenVal.plain and greenVal.plain ~= "" then
+        emit(greenVal.plain)
+        return summary .. " -> " .. greenVal.plain
+    end
+    return summary
 end
 
 ChatStreamFilter.OpenCopyableChatDialog = ns.OpenCopyableChatDialog

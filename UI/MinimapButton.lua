@@ -61,13 +61,15 @@ function MinimapLauncherButton.updateWidgetAnchorPosition()
     button:SetPoint("CENTER", Minimap, "CENTER", math.cos(angle) * rowEntry, math.sin(angle) * rowEntry)
 end
 
+local grabDX, grabDY = 0, 0
+
 function MinimapLauncherButton.onDragUpdate(self)
     local btn = self or button
     if not btn or not Minimap then return end
     local uScale = (UIParent and UIParent:GetEffectiveScale()) or (btn:GetEffectiveScale()) or 1
     local mScale = Minimap:GetEffectiveScale() or uScale
     local rawX, rawY = GetCursorPosition()
-    local curX, curY = rawX / uScale + grabDX, rawY / uScale + grabDY
+    local curX, curY = rawX / uScale + (grabDX or 0), rawY / uScale + (grabDY or 0)
 
     local mxVal, myVal = Minimap:GetCenter()
     if mxVal and myVal then
@@ -157,6 +159,15 @@ function MinimapLauncherButton.createPrimaryWidget()
         if gp and gp.EndLauncherDrag then
             gp.EndLauncherDrag(self)
         end
+    end)
+    button:HookScript("OnHide", function(self)
+        if self.dragging or self.moving then
+            local gp = _G.BayzUI_GamePad or ns.GamePad
+            if gp and gp.EndLauncherDrag then
+                gp.EndLauncherDrag(self)
+            end
+        end
+        if GameTooltip and GameTooltip:IsOwned(self) then GameTooltip:Hide() end
     end)
     button:SetScript("OnEnter", function(self)
         if self.dragging then return end

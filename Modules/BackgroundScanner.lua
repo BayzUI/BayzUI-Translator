@@ -5,9 +5,10 @@ local LexiconBackgroundScanner = ns.LexiconBackgroundScanner or {}
 ns.LexiconBackgroundScanner = LexiconBackgroundScanner
 
 local inspectTip
-local queue, running = {}, false
+local queue, queueHead, running = {}, 1, false
 local PER_TICK = 8
 local collector = ns.TooltipCollector
+local scannedSpells = {}
 
 function LexiconBackgroundScanner.resolveScanTip()
     if not inspectTip then
@@ -26,12 +27,22 @@ function LexiconBackgroundScanner.extractTip(setter)
 end
 
 function LexiconBackgroundScanner.processNextQueuedBatch()
-    if not collector.isEnabled() then queue, running = {}, false; return end
-    if #queue == 0 then running = false return end
+    if not collector.isEnabled() then queue, queueHead, running = {}, 1, false; return end
+    if queueHead > #queue then queue, queueHead, running = {}, 1, false; return end
+    if InCombatLockdown and InCombatLockdown() then
+        C_Timer.After(1.0, LexiconBackgroundScanner.processNextQueuedBatch)
+        return
+    end
     for _ = 1, PER_TICK do
-        local job = table.remove(queue, 1)
+        local job = queue[queueHead]
         if not job then break end
+        queue[queueHead] = nil
+        queueHead = queueHead + 1
         LexiconBackgroundScanner.extractTip(job)
+    end
+    if queueHead > #queue then
+        queue, queueHead, running = {}, 1, false
+        return
     end
     C_Timer.After(0.05, LexiconBackgroundScanner.processNextQueuedBatch)
 end
@@ -47,10 +58,9 @@ end
 
 function LexiconBackgroundScanner.inspectSpellbook()
     if not collector.isEnabled() then return end
-    local visitedMap = {}
     local function addSpell(id)
-        if type(id) == "number" and id > 0 and not visitedMap[id] then
-            visitedMap[id] = true
+        if type(id) == "number" and id > 0 and not scannedSpells[id] then
+            scannedSpells[id] = true
             LexiconBackgroundScanner.enqueue(function(tooltipObj) tooltipObj:SetSpellByID(id) end)
         end
     end
@@ -105,8 +115,9 @@ end
 
 local pendingBags, pendingSpells = false, false
 function ns.RestartBackgroundLexiconScan()
-    queue = {}
+    queue, queueHead, running = {}, 1, false
     scannedItems = {}
+    scannedSpells = {}
 
     if C_Timer and collector.isEnabled() then
         C_Timer.After(1, function()

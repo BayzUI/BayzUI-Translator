@@ -16,7 +16,14 @@ function UnitHoverInspector.hasSecret(value)
     return type(issecretvalue) == "function" and issecretvalue(value)
 end
 function UnitHoverInspector.getCurrentTimestamp() return GetTime and GetTime() or 0 end
-ns.playerLookupStatus = {state = "idle"}
+ns.playerLookupStatus = { state = "idle", mode = "shift-click", nextDelay = 0 }
+local events, onUpdate
+local tickerActive = false
+local function ensureTicker()
+    if tickerActive or not events or not onUpdate then return end
+    tickerActive = true
+    events:SetScript("OnUpdate", onUpdate)
+end
 function UnitHoverInspector.updateLookupStatusText(state, detail)
     ns.playerLookupStatus.state, ns.playerLookupStatus.detail = state, detail
 end
@@ -120,6 +127,7 @@ function UnitHoverInspector.startRequest(name, attempt)
     local containerFrame = FriendsFrame
     local registered = containerFrame and containerFrame.IsEventRegistered and containerFrame:IsEventRegistered("WHO_LIST_UPDATE")
     pending = {name = name, attempt = attempt or 1, started = UnitHoverInspector.getCurrentTimestamp(), mode = whoMode, frame = containerFrame, registered = registered}
+    ensureTicker()
     if registered then containerFrame:UnregisterEvent("WHO_LIST_UPDATE") end
     UnitHoverInspector.assignRouting(1)
     ownRequest = true
@@ -156,6 +164,7 @@ function ns.RequestPlayerInfo(link)
         UnitHoverInspector.startRequest(name, 1)
     end
     ns.playerLookupStatus.tooltipDirty = true
+    ensureTicker()
     return true
 end
 
@@ -172,6 +181,7 @@ function ns.NotePlayerLookupClick(link)
         awaiting = {name = name, started = UnitHoverInspector.getCurrentTimestamp()}
     end
     ns.playerLookupStatus.tooltipDirty = true
+    ensureTicker()
 end
 
 local tooltipDirty = false
@@ -320,6 +330,9 @@ function ns.ShowPlayerTooltip(owner, link, fromRefresh)
             message = UnitHoverInspector.extractSafeTooltipText("hint")
         end
         tooltipObj:AddLine(message, 0.6, 0.6, 0.6, true)
+        if awaiting or pending or currentTime < nextAllowed + 1.5 then
+            ensureTicker()
+        end
     end
     tooltipObj:Show()
     if _G.BayzUITooltipTagSizer and _G.BayzUITooltipTagSizer.Refit then pcall(_G.BayzUITooltipTagSizer.Refit, tooltipObj) end
@@ -329,7 +342,7 @@ function ns.HidePlayerTooltip(owner)
     if tipWidget and tipWidget:GetOwner() == owner then tipWidget:Hide() end
 end
 
-local events = CreateFrame("Frame")
+events = CreateFrame("Frame")
 pcall(events.RegisterEvent, events, "WHO_LIST_UPDATE")
 pcall(events.RegisterEvent, events, "CHAT_MSG_SYSTEM")
 for _, event in ipairs({"CHAT_MSG_SAY", "CHAT_MSG_YELL", "CHAT_MSG_WHISPER", "CHAT_MSG_PARTY", "CHAT_MSG_PARTY_LEADER", "CHAT_MSG_RAID", "CHAT_MSG_RAID_LEADER", "CHAT_MSG_GUILD", "CHAT_MSG_OFFICER", "CHAT_MSG_CHANNEL"}) do
@@ -349,7 +362,10 @@ events:SetScript("OnEvent", function(self, event, ...)
                     UnitHoverInspector.finishRequest(true)
                 end
             end
-            tooltipDirty = true
+            if hoveredOwner or pending or awaiting then
+                tooltipDirty = true
+                ensureTicker()
+            end
         end
         if C_Timer and C_Timer.After then C_Timer.After(0, refresh) else refresh() end
         return
@@ -363,7 +379,7 @@ events:SetScript("OnEvent", function(self, event, ...)
 end)
 
 local elapsed, lastDisplaySecond = 0, nil
-events:SetScript("OnUpdate", function(self, dt)
+onUpdate = function(self, dt)
     elapsed = elapsed + dt
     if elapsed < 0.2 then return end
     elapsed = 0
@@ -402,10 +418,14 @@ events:SetScript("OnUpdate", function(self, dt)
     local second = math.floor(currentTime)
 
     local needTick = false
-    if hoveredOwner and hoveredLink and second ~= lastDisplaySecond then
+    local waitingHover = false
+    if hoveredOwner and hoveredLink then
         local hname = hoveredLink:match("^player:([^:]+)")
         local hinfo = hname and lookupCache[buildPlayerCacheKey(hname)]
-        needTick = not (hinfo and hinfo.level) and (pending ~= nil or awaiting ~= nil or currentTime < nextAllowed + 1.5)
+        waitingHover = not (hinfo and hinfo.level) and (pending ~= nil or awaiting ~= nil or currentTime < nextAllowed + 1.5)
+        if second ~= lastDisplaySecond then
+            needTick = waitingHover
+        end
     end
     if tooltipDirty or ns.playerLookupStatus.tooltipDirty or needTick then
         lastDisplaySecond = second
@@ -416,4 +436,11 @@ events:SetScript("OnUpdate", function(self, dt)
     ns.playerLookupStatus.pending = pending and pending.name or nil
     ns.playerLookupStatus.pendingAge = pending and math.floor(currentTime - pending.started) or nil
     ns.playerLookupStatus.nextDelay = math.max(0, math.ceil(nextAllowed - currentTime))
-end)
+    if not pending and not awaiting and not waitingHover
+        and not tooltipDirty and not ns.playerLookupStatus.tooltipDirty
+        and currentTime >= nextAllowed then
+        tickerActive = false
+        elapsed = 0
+        self:SetScript("OnUpdate", nil)
+    end
+end
