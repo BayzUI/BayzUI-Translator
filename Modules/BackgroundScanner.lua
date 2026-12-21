@@ -6,7 +6,7 @@ ns.LexiconBackgroundScanner = LexiconBackgroundScanner
 
 local inspectTip
 local queue, queueHead, running = {}, 1, false
-local PER_TICK = 8
+local PER_TICK = 2
 local collector = ns.TooltipCollector
 local scannedSpells = {}
 
@@ -44,7 +44,7 @@ function LexiconBackgroundScanner.processNextQueuedBatch()
         queue, queueHead, running = {}, 1, false
         return
     end
-    C_Timer.After(0.05, LexiconBackgroundScanner.processNextQueuedBatch)
+    C_Timer.After(0.15, LexiconBackgroundScanner.processNextQueuedBatch)
 end
 
 function LexiconBackgroundScanner.enqueue(job)
