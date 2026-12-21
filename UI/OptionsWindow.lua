@@ -212,6 +212,16 @@ local function ensureWindow()
                     },
                     {
                         column = 1,
+                        text = function() return L.secChannels end,
+                        rows = {
+                            { kind = "multi", key = "channels", columns = 1,
+                                options = channelMultiOptions,
+                                get = function(kind) return ns.db.chat.channels[kind] ~= false end,
+                                set = function(kind, on) ns.db.chat.channels[kind] = on and true or false end },
+                        },
+                    },
+                    {
+                        column = 2,
                         text = function() return L.secLangs end,
                         rows = {
                             { kind = "multi", key = "langs", columns = 2,
@@ -225,16 +235,6 @@ local function ensureWindow()
                                     local same = ns.SAME_SOURCE[ns.ResolveTargetLanguageCode()]
                                     if code ~= same then ns.db.chat.langs[code] = on and true or false end
                                 end },
-                        },
-                    },
-                    {
-                        column = 1,
-                        text = function() return L.secChannels end,
-                        rows = {
-                            { kind = "multi", key = "channels", columns = 2,
-                                options = channelMultiOptions,
-                                get = function(kind) return ns.db.chat.channels[kind] ~= false end,
-                                set = function(kind, on) ns.db.chat.channels[kind] = on and true or false end },
                         },
                     },
                     {
