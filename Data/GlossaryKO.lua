@@ -570,7 +570,8 @@ YY(음성채팅)=YY(음성채팅)=YY voice
 구합니다=구합니다=looking for
 구해요=구해요=looking for
 구해용=구해요=looking for
-군마 소환=군마 소환=Summon Warhorse
+군마 소환=전투마 소환=Summon Warhorse
+전투마 소환=전투마 소환=Summon Warhorse
 군주 로코르=군주 로코르=Lord Roccor
 군중 제어=군중 제어=crowd control
 군중 제어/영혼석=군중 제어/영혼석=CC/soulstone
@@ -930,7 +931,8 @@ YY(음성채팅)=YY(음성채팅)=YY voice
 달라란 파티 구함=달라란 파티 구함=looking for a group for Dalaran
 달라란 파티원 구함=달라란 파티원 구함=looking for more for Dalaran
 달라란 힐러 구함=달라란 힐러 구함=looking for a healer for Dalaran
-달빛 섬광=달빛 섬광=Moonfire
+달빛 섬광=달빛섬광=Moonfire
+달빛섬광=달빛섬광=Moonfire
 달빛매듭 천=달빛매듭 천=mooncloth
 달빛야수 변신=달빛야수 변신=Moonkin Form
 달의 숲=달의 숲=Moonglade
@@ -1275,7 +1277,8 @@ YY(음성채팅)=YY(음성채팅)=YY voice
 마법사 식탁=마법사 식탁=mage table
 마법사 와요=마법사 와요=need mage
 마법사 차원문=마법사 차원문=mage portal
-마법정화 토템=마법정화 토템=Grounding Totem
+마법정화 토템=마법흡수 토템=Grounding Totem
+마법흡수 토템=마법흡수 토템=Grounding Totem
 마법초=마법초=mageroyal
 마법초 교환합니다=마법초 교환합니다=want to trade mageroyal
 마법초 삽니다=마법초 삽니다=want to buy mageroyal
@@ -1420,7 +1423,8 @@ YY(음성채팅)=YY(음성채팅)=YY voice
 무두질 전문기술 전문가=무두질 전문기술 전문가=skinning trainer
 무두질 제작법=무두질 제작법=skinning recipe
 무력의 손길=무력의 손길=Touch of Weakness
-무력의 주술=무력의 주술=Hex of Weakness
+무력의 주술=약화의 사술=Hex of Weakness
+약화의 사술=약화의 사술=Hex of Weakness
 무력화=무력화=Hamstring
 무력화 저주=무력화 저주=Curse of Weakness
 무료=무료=free
@@ -1495,7 +1499,8 @@ YY(음성채팅)=YY(음성채팅)=YY voice
 미안해요=미안해요=sorry
 미쳤다=미쳤다=crazy
 민첩=민첩=agility
-바다표범 변신=바다표범 변신=Aquatic Form
+바다표범 변신=수중 생물 변신=Aquatic Form
+수중 생물 변신=수중 생물 변신=Aquatic Form
 바람막이 토템=바람막이 토템=Windwall Totem
 바람의 정수=바람의 정수=essence of air
 바로=바로=right away
@@ -1580,12 +1585,14 @@ YY(음성채팅)=YY(음성채팅)=YY voice
 변신=변신=shapeshift
 변신 형태=변신 형태=form
 변신으로 자원 재생성=변신으로 자원 재생성=powershift
-변신의 힘=변신의 힘=Shifting Power
+변신의 힘=힘의 전환=Shifting Power
+힘의 전환=힘의 전환=Shifting Power
 변이=변이=Polymorph
 변이(양)=변이(양)=sheep
 별 징표에 혼절=별 징표에 혼절=sap star
 별로다=별로다=sucks
-별빛 화살=별빛 화살=Starfire
+별빛 화살=별빛섬광=Starfire
+별빛섬광=별빛섬광=Starfire
 별조각=별조각=Starshards
 보다=보다=see
 보라 연꽃=보라 연꽃=purple lotus
@@ -1599,7 +1606,8 @@ YY(음성채팅)=YY(음성채팅)=YY voice
 보스 처치 시간=보스 처치 시간=boss kill times
 보스들=보스들=bosses
 보스만=보스만=boss only
-보이드워커 소환=보이드워커 소환=Summon Voidwalker
+보이드워커 소환=공허방랑자 소환=Summon Voidwalker
+공허방랑자 소환=공허방랑자 소환=Summon Voidwalker
 보조 탱커=보조 탱커=off tank
 보조 특성=보조 특성=off specialization
 보조/예비=보조/예비=backup
@@ -1668,7 +1676,8 @@ YY(음성채팅)=YY(음성채팅)=YY voice
 불꽃 회오리 토템=불꽃 회오리 토템=Fire Nova Totem
 불꽃의 무기=불꽃의 무기=Flametongue Weapon
 불꽃의 토템=불꽃의 토템=Flametongue Totem
-불덩이 작열=불덩이 작열=Pyroblast
+불덩이 작열=불덩이 작렬=Pyroblast
+불덩이 작렬=불덩이 작렬=Pyroblast
 불명예 처치=불명예 처치=dishonorable kill
 불모=불모의 땅=The Barrens
 불모의 땅=불모의 땅=The Barrens
@@ -1815,7 +1824,8 @@ YY(음성채팅)=YY(음성채팅)=YY voice
 사제 와요=사제 와요=need priest
 사진=사진=picture
 사피론=사피론=Sapphiron
-산탄 사격=산탄 사격=Scatter Shot
+산탄 사격=분산 사격=Scatter Shot
+분산 사격=분산 사격=Scatter Shot
 살무사 쐐기=살무사 쐐기=Viper Sting
 살아 있는=살아 있는=alive
 살쾡이의 우아함=살쾡이의 우아함=Feline Grace
@@ -2280,7 +2290,8 @@ YY(음성채팅)=YY(음성채팅)=YY voice
 악마매듭 천=악마매듭 천=felcloth
 악마의 갑옷=악마의 갑옷=Demon Armor
 악마의 피부=악마의 피부=Demon Skin
-악의 제물=악의 제물=Demonic Sacrifice
+악의 제물=악마의 제물=Demonic Sacrifice
+악마의 제물=악마의 제물=Demonic Sacrifice
 악흑=악마 흑마법사=demonology warlock
 안=안=inside
 안 나와=안 나와=won't drop
@@ -2478,12 +2489,14 @@ YY(음성채팅)=YY(음성채팅)=YY voice
 얼음 보호막=얼음 보호막=Ice Barrier
 얼음 화살=얼음 화살=Frostbolt
 얼음 회오리=얼음 회오리=Frost Nova
-얼음불꽃 화살=얼음불꽃 화살=Frostfire Bolt
+얼음불꽃 화살=냉기화염 화살=Frostfire Bolt
+냉기화염 화살=냉기화염 화살=Frostfire Bolt
 얼음송이=얼음송이=icecap
 얼음송이 교환합니다=얼음송이 교환합니다=want to trade icecap
 얼음송이 삽니다=얼음송이 삽니다=want to buy icecap
 얼음송이 팝니다=얼음송이 팝니다=want to sell icecap
-얼음의 덫=얼음의 덫=Freezing Trap
+얼음의 덫=빙결 덫=Freezing Trap
+빙결 덫=빙결 덫=Freezing Trap
 얼음창=얼음창=Ice Lance
 업그레이드=업그레이드=upgrade
 업적=업적=achievement
@@ -2692,7 +2705,8 @@ YY(음성채팅)=YY(음성채팅)=YY voice
 원소의 저주=원소의 저주=Curse of the Elements
 원숭이=원숭이=monkey
 원숭이의 상=원숭이의 상=Aspect of the Monkey
-원시의 이빨=원시의 이빨=Primal Bite
+원시의 이빨=원시 이빨=Primal Bite
+원시 이빨=원시 이빨=Primal Bite
 원하다=원하다=want
 원해요=원해요=I want
 원형 방패=원형 방패=buckler
@@ -3323,12 +3337,18 @@ YY(음성채팅)=YY(음성채팅)=YY voice
 차원문=차원문=portal
 차원문 열기=차원문 열기=open portal
 차원문 열어줄 사람=차원문 열어줄 사람=portal mage
-차원의 문: 다르나서스=차원의 문: 다르나서스=Portal: Darnassus
-차원의 문: 스톰윈드=차원의 문: 스톰윈드=Portal: Stormwind
-차원의 문: 썬더 블러프=차원의 문: 썬더 블러프=Portal: Thunder Bluff
-차원의 문: 아이언포지=차원의 문: 아이언포지=Portal: Ironforge
-차원의 문: 언더시티=차원의 문: 언더시티=Portal: Undercity
-차원의 문: 오그리마=차원의 문: 오그리마=Portal: Orgrimmar
+차원의 문: 다르나서스=차원문: 다르나서스=Portal: Darnassus
+차원문: 다르나서스=차원문: 다르나서스=Portal: Darnassus
+차원의 문: 스톰윈드=차원문: 스톰윈드=Portal: Stormwind
+차원문: 스톰윈드=차원문: 스톰윈드=Portal: Stormwind
+차원의 문: 썬더 블러프=차원문: 썬더 블러프=Portal: Thunder Bluff
+차원문: 썬더 블러프=차원문: 썬더 블러프=Portal: Thunder Bluff
+차원의 문: 아이언포지=차원문: 아이언포지=Portal: Ironforge
+차원문: 아이언포지=차원문: 아이언포지=Portal: Ironforge
+차원의 문: 언더시티=차원문: 언더시티=Portal: Undercity
+차원문: 언더시티=차원문: 언더시티=Portal: Undercity
+차원의 문: 오그리마=차원문: 오그리마=Portal: Orgrimmar
+차원문: 오그리마=차원문: 오그리마=Portal: Orgrimmar
 착귀=착용 시 귀속=BoE
 착용 시 귀속=착용 시 귀속=bind on equip
 참가해도 되나요?=참가해도 되나요?=can I join?
@@ -3456,7 +3476,8 @@ YY(음성채팅)=YY(음성채팅)=YY voice
 치유의 손길=치유의 손길=Healing Touch
 치유의 토템=치유의 토템=Healing Stream Totem
 치타 무리의 상=치타 무리의 상=Aspect of the Pack
-치타 변신=치타 변신=Travel Form
+치타 변신=날쌘 동물 변신=Travel Form
+날쌘 동물 변신=날쌘 동물 변신=Travel Form
 치타의 상=치타의 상=Aspect of the Cheetah
 친구=친구=buddy
 친구들=친구들=friends
@@ -3976,7 +3997,8 @@ YY(음성채팅)=YY(음성채팅)=YY voice
 화염 마법사=화염 마법사=fire mage
 화염 보호 물약=화염 보호 물약=fire protection potion
 화염 보호막=화염 보호막=Fire Shield
-화염 작열=화염 작열=Fire Blast
+화염 작열=화염 작렬=Fire Blast
+화염 작렬=화염 작렬=Fire Blast
 화염 저항=화염 저항=fire resistance
 화염 저항 토템=화염 저항 토템=Fire Resistance Totem
 화염 저항의 오라=화염 저항의 오라=Fire Resistance Aura

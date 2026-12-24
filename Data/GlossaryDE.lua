@@ -731,7 +731,7 @@ dämonen spüren=악마 감지=sense demons
 dämonenhaut=악마의 피부=demon skin
 dämonenjäger=악마사냥꾼=demon hunter
 dämonenrüstung=악마의 갑옷=demon armor
-dämonische opferung=악의 제물=demonic sacrifice
+dämonische opferung=악마의 제물=demonic sacrifice
 dämonologie=악마 흑마법사=demonology
 dämonologie-hexenmeister=악마 흑마법사=demonology warlock
 düsterbruch=혈투의 전장=dire maul
@@ -813,7 +813,7 @@ eisenerz=철 광석=iron ore
 eisenrücken=무쇠가시(희귀 몹)=ironspine
 eisenschmiede=아이언포지=ironforge
 eiskronenzitadelle=얼음왕관 성채=icecrown citadel
-eiskältefalle=얼음의 덫=freezing trap
+eiskältefalle=빙결 덫=freezing trap
 eislanze=얼음창=ice lance
 eisrüstung=얼음 갑옷=ice armor
 elementar=정기 주술사=elemental
@@ -983,7 +983,7 @@ feuernova=불꽃 회오리=fire nova
 feuerregen=불의 비=rain of fire
 feuersbrunst=점화=conflagrate
 feuerschild=화염 보호막=fire shield
-feuerschlag=화염 작열=fire blast
+feuerschlag=화염 작렬=fire blast
 feuerschutztrank=화염 보호 물약=fire protection potion
 feuerstein herstellen=화염석 창조=create firestone
 feuerwiderstand=화염 저항=fire resistance
@@ -1066,7 +1066,7 @@ frost=냉기=frost
 frost-magier=냉기 마법사=frost mage
 frostblitz=얼음 화살=frostbolt
 frostfalle=냉기의 덫=frost trap
-frostfeuerblitz=얼음불꽃 화살=frostfire bolt
+frostfeuerblitz=냉기화염 화살=frostfire bolt
 frostnova=얼음 회오리=frost nova
 frostrüstung=냉기 갑옷=frost armor
 frostschock=냉기 충격=frost shock
@@ -1943,7 +1943,7 @@ leder=가죽=leather
 lederer=가죽세공사=leatherworker
 lederverarbeitung=가죽세공=leatherworking
 leer=비어 있음=empty
-leerwandler beschwören=보이드워커 소환=summon voidwalker
+leerwandler beschwören=공허방랑자 소환=summon voidwalker
 legen=놓다=put
 legendär=전설=legendary
 legendäre waffe=전설 무기=legendary weapon
@@ -2029,7 +2029,7 @@ macht=하나요=does
 macht ein angebot=가격 제시해주세요=make an offer
 macht mir nichts aus=상관없어요=i don't mind
 macht nicht=안 한다=doesn't
-machtverschiebung=변신의 힘=shifting power
+machtverschiebung=힘의 전환=shifting power
 machtwort: schild=신의 권능: 보호막=power word: shield
 machtwort: seelenstärke=신의 권능: 인내=power word: fortitude
 mag=좋아하다=likes
@@ -2160,7 +2160,7 @@ moin=안녕=hi
 moment=잠깐=moment
 moment mal=잠깐만=wait a moment
 monat=달=month
-mondfeuer=달빛 섬광=moonfire
+mondfeuer=달빛섬광=moonfire
 mondkin=조화 드루이드=moonkin
 mondlichtung=달의 숲=moonglade
 mondstoff=달빛매듭 천=mooncloth
@@ -2409,12 +2409,12 @@ portal bitte=차원문 부탁드립니다=portal please
 portal nach=~행 차원문=portal to
 portal öffnen=차원문 열기=open portal
 portal-magier=차원문 열어줄 사람=portal mage
-portal: darnassus=차원의 문: 다르나서스=portal: darnassus
-portal: ironforge=차원의 문: 아이언포지=portal: ironforge
-portal: orgrimmar=차원의 문: 오그리마=portal: orgrimmar
-portal: stormwind=차원의 문: 스톰윈드=portal: stormwind
-portal: thunder bluff=차원의 문: 썬더 블러프=portal: thunder bluff
-portal: undercity=차원의 문: 언더시티=portal: undercity
+portal: darnassus=차원문: 다르나서스=portal: darnassus
+portal: ironforge=차원문: 아이언포지=portal: ironforge
+portal: orgrimmar=차원문: 오그리마=portal: orgrimmar
+portal: stormwind=차원문: 스톰윈드=portal: stormwind
+portal: thunder bluff=차원문: 썬더 블러프=portal: thunder bluff
+portal: undercity=차원문: 언더시티=portal: undercity
 portale=순간이동=portals
 posen=포즈=poses
 post=사슬=mail
@@ -2459,7 +2459,7 @@ pvp=쟁(PvP)=pvp
 pvp aktiv=PvP 활성=flagged
 pvp aktivieren=PvP 켜기=flag pvp
 pvp-gilde=PvP 길드=pvp guild
-pyroschlag=불덩이 작열=pyroblast
+pyroschlag=불덩이 작렬=pyroblast
 qual=고문=torment
 quest=퀘스트=quest
 quest abgeben=퀘스트 완료=turn in quest
@@ -2533,7 +2533,7 @@ reinigen=정화=purge
 reinigung des glaubens=해제=cleanse
 reinkarnation=윤회=reincarnation
 reise=여행=travel
-reisegestalt=치타 변신=travel form
+reisegestalt=날쌘 동물 변신=travel form
 reiten=타다=ride
 reittier=탈것=mount
 rekrutieren mitglieder=멤버 모집=recruiting members
@@ -2681,7 +2681,7 @@ schlacht um orgrimmar=오그리마 공성전=siege of orgrimmar
 schlacht von dazar'alor=다자알로 전투=battle of dazar'alor
 schlachtfeld=전장=battleground
 schlachtfelder=전장=battlegrounds
-schlachtross beschwören=군마 소환=summon warhorse
+schlachtross beschwören=전투마 소환=summon warhorse
 schlachtruf=전투의 외침=battle shout
 schlachtzug=공격대=raid
 schlachtzüge=공격대=raids
@@ -2958,7 +2958,7 @@ stellv. gildenmeister=부길드장=vice guild master
 sterbe=죽어감=dying
 sterben=죽다=die
 stern=별=star
-sternenfeuer=별빛 화살=starfire
+sternenfeuer=별빛섬광=starfire
 sternensplitter=별조각=starshards
 stich des flügeldrachen=비룡 쐐기=wyvern sting
 stiefel=장화=boot
@@ -2979,7 +2979,7 @@ streitkolben=둔기=mace
 streitross beschwören=군마 소환=summon charger
 stress=부하·스트레스=stress
 stresstest=부하 테스트=stress test
-streuschuss=산탄 사격=scatter shot
+streuschuss=분산 사격=scatter shot
 student=학생=student
 studieren=연구=study
 stufe=레벨=level
@@ -3287,7 +3287,7 @@ unverwüstliches leder=튼튼한 가죽=rugged leather
 upgrade=업그레이드=upgrade
 upgrades=업그레이드=upgrades
 ursprünglich=처음=original
-urtümlicher biss=원시의 이빨=primal bite
+urtümlicher biss=원시 이빨=primal bite
 us-server=미국 서버=us server
 vaelastrasz=밸라스트라즈=vaelastrasz
 vampirumarmung=흡혈의 선물=vampiric embrace
@@ -3330,7 +3330,7 @@ vergleichen=비교=compare
 verhandelbar=흥정 가능=negotiable
 verheeren=찢어발기기=ravage
 verheerung=황폐=devastation
-verhexung der schwäche=무력의 주술=hex of weakness
+verhexung der schwäche=약화의 사술=hex of weakness
 verjüngung=회복=rejuvenation
 verkaufbares reserviert=판매 아이템 예약=sellables reserved
 verkaufe=팝니다=selling
@@ -3482,7 +3482,7 @@ wasser herbeizaubern=음료 창조=conjure water
 wasser herbeizaubern bitte=물 부탁=conjure water please
 wasser und essen bitte=물빵 부탁드립니다=conjure water and food please
 wasseratmung=수중 호흡=water breathing
-wassergestalt=바다표범 변신=aquatic form
+wassergestalt=수중 생물 변신=aquatic form
 wasserschild=물의 보호막=water shield
 wasserwandeln=수면 걷기=water walking
 wechat=위챗=WeChat

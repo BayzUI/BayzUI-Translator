@@ -332,7 +332,7 @@ aq40 farm=안퀴라즈 사원 반복 사냥=Temple of Ahn'Qiraj farm
 aq40 fresh run=안퀴라즈 사원 처음부터 공략=Temple of Ahn'Qiraj fresh run
 aq40 full run=안퀴라즈 사원 전체 공략=Temple of Ahn'Qiraj full run
 aq40 quest run=안퀴라즈 사원 퀘스트 공략=Temple of Ahn'Qiraj quest run
-Aquatic Form=바다표범 변신=Aquatic Form
+Aquatic Form=수중 생물 변신=Aquatic Form
 arathi=아라시 고원=Arathi Highlands
 arathi basin=아라시 분지=Arathi Basin
 arathi basin farm=아라시 분지 반복 사냥=Arathi Basin farm
@@ -1181,7 +1181,7 @@ demo=악마 흑마법사=demonology
 demo lock=악마 흑마법사=demonology warlock
 Demon Armor=악마의 갑옷=Demon Armor
 Demon Skin=악마의 피부=Demon Skin
-Demonic Sacrifice=악의 제물=Demonic Sacrifice
+Demonic Sacrifice=악마의 제물=Demonic Sacrifice
 demonology=악마 특성=demonology
 demonology warlock=악마 흑마법사=Demonology Warlock
 Demoralizing Roar=위협의 포효=Demoralizing Roar
@@ -1697,7 +1697,7 @@ fine=그래 뭐=fine
 finish=끝내다=finish
 finished=끝났다=finished
 fire=화염=fire
-Fire Blast=화염 작열=Fire Blast
+Fire Blast=화염 작렬=Fire Blast
 fire mage=화염 마법사=fire mage
 Fire Nova=불꽃 회오리=Fire Nova
 Fire Nova Totem=불꽃 회오리 토템=Fire Nova Totem
@@ -1819,8 +1819,8 @@ free with mats=재료 제공 시 무료=free with your materials
 free with supplied materials=재료 있으면 무료 제작=free with supplied materials
 free with your mats=재료 지참 시 무료=free with your materials
 frees=풀어 줌=frees
-freeze trap=얼음의 덫=freezing trap
-Freezing Trap=얼음의 덫=Freezing Trap
+freeze trap=빙결 덫=freezing trap
+Freezing Trap=빙결 덫=Freezing Trap
 Frenzied Regeneration=광포한 재생력=Frenzied Regeneration
 fresh run=처음부터 진행=fresh run
 Friday=금요일=Friday
@@ -1847,7 +1847,7 @@ Frost Trap=냉기의 덫=Frost Trap
 Frost Ward=냉기계 수호=Frost Ward
 Frostbolt=얼음 화살=Frostbolt
 Frostbrand Weapon=냉기의 무기=Frostbrand Weapon
-Frostfire Bolt=얼음불꽃 화살=Frostfire Bolt
+Frostfire Bolt=냉기화염 화살=Frostfire Bolt
 frr=냉기 저항=frost resistance
 full=꽉 참=full
 full clear=전체 클리어=full clear
@@ -2058,7 +2058,7 @@ grips=손아귀=grips
 gromsblood=그롬의 피=gromsblood
 ground=땅=ground
 grounding=마법흡수 토템=grounding totem
-Grounding Totem=마법정화 토템=Grounding Totem
+Grounding Totem=마법흡수 토템=Grounding Totem
 group=파티=group
 group chat=단톡방=group chat
 group finder=파티 찾기=group finder
@@ -2209,7 +2209,7 @@ here=여기=here
 herod=헤로드=Herod
 heroic=영웅=heroic
 Heroic Strike=영웅의 일격=Heroic Strike
-Hex of Weakness=무력의 주술=Hex of Weakness
+Hex of Weakness=약화의 사술=Hex of Weakness
 hey=안녕=hey
 hf=즐겜=have fun
 hi=안녕=hi
@@ -3807,7 +3807,7 @@ Mongoose Bite=살쾡이의 이빨=Mongoose Bite
 monkey=원숭이=monkey
 month=달=month
 mooncloth=달빛매듭 천=mooncloth
-Moonfire=달빛 섬광=Moonfire
+Moonfire=달빛섬광=Moonfire
 moonglade=달의 숲=Moonglade
 moonglade farm=달의 숲 반복 사냥=Moonglade farm
 moonglade fresh run=달의 숲 처음부터 공략=Moonglade fresh run
@@ -4342,12 +4342,12 @@ port to=~로 순간이동=port to
 portal=차원문=portal
 portal mage=차원문 열어줄 사람=portal mage
 portal to=~행 차원문=portal to
-Portal: Darnassus=차원의 문: 다르나서스=Portal: Darnassus
-Portal: Ironforge=차원의 문: 아이언포지=Portal: Ironforge
-Portal: Orgrimmar=차원의 문: 오그리마=Portal: Orgrimmar
-Portal: Stormwind=차원의 문: 스톰윈드=Portal: Stormwind
-Portal: Thunder Bluff=차원의 문: 썬더 블러프=Portal: Thunder Bluff
-Portal: Undercity=차원의 문: 언더시티=Portal: Undercity
+Portal: Darnassus=차원문: 다르나서스=Portal: Darnassus
+Portal: Ironforge=차원문: 아이언포지=Portal: Ironforge
+Portal: Orgrimmar=차원문: 오그리마=Portal: Orgrimmar
+Portal: Stormwind=차원문: 스톰윈드=Portal: Stormwind
+Portal: Thunder Bluff=차원문: 썬더 블러프=Portal: Thunder Bluff
+Portal: Undercity=차원문: 언더시티=Portal: Undercity
 portals=순간이동=portals
 ports=순간이동=portals
 poses=포즈=poses
@@ -4393,7 +4393,7 @@ price negotiable=가격 협의 가능=price negotiable
 priest=사제=priest
 priest heals=사제 힐러=priest healer
 priests=사제=priests
-Primal Bite=원시의 이빨=Primal Bite
+Primal Bite=원시 이빨=Primal Bite
 princess=테라드라스 공주=Princess Theradras
 Princess Huhuran=공주 후후란=Princess Huhuran
 princess run=마라우돈 공주 공략=Maraudon princess run
@@ -4467,8 +4467,8 @@ PvP guild=PvP 길드=PvP guild
 pw:f=신의 권능: 인내=Power Word: Fortitude
 pw:s=신의 권능: 보호막=Power Word: Shield
 pws=신의 권능: 보호막=Power Word: Shield
-pyro=불덩이 작열=Pyroblast
-Pyroblast=불덩이 작열=Pyroblast
+pyro=불덩이 작렬=Pyroblast
+Pyroblast=불덩이 작렬=Pyroblast
 q=퀘스트=quest
 q pop=대기열 열림=queue pop
 q up=대기열 신청=queue up
@@ -4855,7 +4855,7 @@ scarlet monastery library farm=붉은십자군 수도원 도서관 반복 사냥
 scarlet monastery library fresh run=붉은십자군 수도원 도서관 처음부터 공략=Scarlet Monastery Library fresh run
 scarlet monastery library full run=붉은십자군 수도원 도서관 전체 공략=Scarlet Monastery Library full run
 scarlet monastery library quest run=붉은십자군 수도원 도서관 퀘스트 공략=Scarlet Monastery Library quest run
-Scatter Shot=산탄 사격=Scatter Shot
+Scatter Shot=분산 사격=Scatter Shot
 schematic=설계도=schematic
 scholo=스칼로맨스=Scholomance
 scholo farm=스칼로맨스 반복 사냥=Scholomance farm
@@ -4996,7 +4996,7 @@ Shield Slam=방패 밀쳐내기=Shield Slam
 Shield Wall=방패의 벽=Shield Wall
 shift click=시프트 키를 누른 채 클릭=shift click
 shifting=변신=shifting
-Shifting Power=변신의 힘=Shifting Power
+Shifting Power=힘의 전환=Shifting Power
 ship=배=ship
 shockadin=신성 충격 성기사=shockadin
 sholo=스칼로맨스=Scholomance
@@ -5249,7 +5249,7 @@ stamina=체력=stamina
 stamina buff=체력 버프=stamina buff
 stand=서다=stand
 star=별=star
-Starfire=별빛 화살=Starfire
+Starfire=별빛섬광=Starfire
 Starshards=별조각=Starshards
 start=시작=start
 start fighting=시작=start fighting
@@ -5388,8 +5388,8 @@ summon me=저를 소환해주세요=summon me
 summon me please=소환해주세요=summon me please
 summon please=소환해주세요=summon please
 Summon Succubus=서큐버스 소환=Summon Succubus
-Summon Voidwalker=보이드워커 소환=Summon Voidwalker
-Summon Warhorse=군마 소환=Summon Warhorse
+Summon Voidwalker=공허방랑자 소환=Summon Voidwalker
+Summon Warhorse=전투마 소환=Summon Warhorse
 summoner=소환해 줄 사람=summoner
 summoning=소환 중=summoning
 summoning available=소환 가능=summoning available
@@ -5708,7 +5708,7 @@ trap square=네모 징표에 덫=trap square
 trash=잡몹=trash mobs
 trash mobs=잡몹=trash mobs
 travel=여행=travel
-Travel Form=치타 변신=Travel Form
+Travel Form=날쌘 동물 변신=Travel Form
 tree=나무(회복 드루이드)=tree
 tremor=진동의 토템=tremor totem
 Tremor Totem=진동의 토템=Tremor Totem

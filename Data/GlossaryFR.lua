@@ -1101,7 +1101,7 @@ eclair=번개 화살=lightning bolt
 eclair de feu=불화살=firebolt
 eclair de givre=얼음 화살=frostbolt
 eclair lumineux=빛의 섬광=flash of light
-eclat lunaire=달빛 섬광=moonfire
+eclat lunaire=달빛섬광=moonfire
 eclats stellaires=별조각=starshards
 eclipse=위상 변화=phasing
 edwin vancleef=에드윈 반클리프=edwin vancleef
@@ -1259,7 +1259,7 @@ exploité à fond=우려먹은=milked
 exploration=탐험=exploring
 explosion de lave=용암 폭발=lava burst
 explosion des arcanes=신비한 폭발=arcane explosion
-explosion pyrotechnique=불덩이 작열=pyroblast
+explosion pyrotechnique=불덩이 작렬=pyroblast
 exposer l'armure=약점 노출=expose armor
 expulser=발차기=kick
 expérience=경험치=experience
@@ -1313,7 +1313,7 @@ fermé=마감=closed
 feu=화염=fire
 feu de l'âme=영혼의 불꽃=soul fire
 feu intérieur=내면의 열정=inner fire
-feu stellaire=별빛 화살=starfire
+feu stellaire=별빛섬광=starfire
 feuillargent=은엽수=silverleaf
 feuillerêve=꿈풀=dreamfoil
 file d'attente=대기열=queue
@@ -1338,7 +1338,7 @@ flammes infernales=지옥의 불길=hellfire
 flammes sacrées=신성한 불꽃=holy fire
 flemmard=게으른=lazy
 fleur de peste=역병초=plaguebloom
-flèche de dispersion=산탄 사격=scatter shot
+flèche de dispersion=분산 사격=scatter shot
 flèches=화살=arrows
 flèches multiples=일제 사격=multi-shot
 fléchettes=다트=darts
@@ -1356,13 +1356,13 @@ forge=대장기술=blacksmithing
 forgefer=아이언포지=ironforge
 forgeron=대장장이=blacksmith
 forme=변신 형태=form
-forme aquatique=바다표범 변신=aquatic form
+forme aquatique=수중 생물 변신=aquatic form
 forme d'ombre=어둠의 형상=shadowform
 forme d'ours=곰 변신=bear form
 forme d'ours redoutable=광포한 곰 변신=dire bear form
 forme de félin=표범 변신=cat form
 forme de sélénien=달빛야수 변신=moonkin form
-forme de voyage=치타 변신=travel form
+forme de voyage=날쌘 동물 변신=travel form
 formule=마법부여 문서=formula
 fort=강한=strong
 fort cénarien=세나리온 요새=cenarion hold
@@ -1673,10 +1673,10 @@ invocation=소환 중=summoning
 invocation d'eau=음료 창조=conjure water
 invocation d'eau svp=물 부탁=conjure water please
 invocation d'un chasseur corrompu=지옥사냥개 소환=summon felhunter
-invocation d'un cheval de guerre=군마 소환=summon warhorse
+invocation d'un cheval de guerre=전투마 소환=summon warhorse
 invocation d'un destrier de l'effroi=공포마 소환=summon dreadsteed
 invocation d'un diablotin=임프 소환=summon imp
-invocation d'un marcheur du vide=보이드워커 소환=summon voidwalker
+invocation d'un marcheur du vide=공허방랑자 소환=summon voidwalker
 invocation d'un rubis de mana=마나 루비 창조=conjure mana ruby
 invocation d'une agate de mana=마나 마노 창조=conjure mana agate
 invocation d'une citrine de mana=마나 황수정 창조=conjure mana citrine
@@ -2004,7 +2004,7 @@ malédiction de l'ombre=어둠의 저주=curse of shadow
 malédiction de témérité=무모함의 저주=curse of recklessness
 malédiction des langages=언어의 저주=curse of tongues
 malédiction des éléments=원소의 저주=curse of the elements
-maléfice de faiblesse=무력의 주술=hex of weakness
+maléfice de faiblesse=약화의 사술=hex of weakness
 maman=엄마=mom
 mana=마나=mana
 mana infini=무한 마나=infinite mana
@@ -2154,7 +2154,7 @@ morsure de serpent=독사 쐐기=serpent sting
 morsure de vipère=살무사 쐐기=viper sting
 morsure du froid=한파=cold snap
 morsure féroce=흉포한 이빨=ferocious bite
-morsure primordiale=원시의 이빨=primal bite
+morsure primordiale=원시 이빨=primal bite
 mort=죽음=dead
 mort de rire=빵 터짐=rolling on the floor laughing
 mort-vivant=언데드=undead
@@ -2514,7 +2514,7 @@ piège=덫=trap
 piège de givre=냉기의 덫=frost trap
 piège d’immolation=제물의 덫=immolation trap
 piège explosif=폭발의 덫=explosive trap
-piège givrant=얼음의 덫=freezing trap
+piège givrant=빙결 덫=freezing trap
 piège sur carré=네모 징표에 덫=trap square
 pk=왜=why
 place=자리=slot
@@ -2571,12 +2571,12 @@ polyvalence=유연성=versatility
 ponction=생기흡수=leech
 port de menethil=메네실 항구=menethil harbor
 portail=순간이동=portal
-portail : darnassus=차원의 문: 다르나서스=portal: darnassus
-portail : forgefer=차원의 문: 아이언포지=portal: ironforge
-portail : fossoyeuse=차원의 문: 언더시티=portal: undercity
-portail : hurlevent=차원의 문: 스톰윈드=portal: stormwind
-portail : orgrimmar=차원의 문: 오그리마=portal: orgrimmar
-portail : thunder bluff=차원의 문: 썬더 블러프=portal: thunder bluff
+portail : darnassus=차원문: 다르나서스=portal: darnassus
+portail : forgefer=차원문: 아이언포지=portal: ironforge
+portail : fossoyeuse=차원문: 언더시티=portal: undercity
+portail : hurlevent=차원문: 스톰윈드=portal: stormwind
+portail : orgrimmar=차원문: 오그리마=portal: orgrimmar
+portail : thunder bluff=차원문: 썬더 블러프=portal: thunder bluff
 portail de mage=마법사 차원문=mage portal
 portail pour=~행 차원문=portal to
 portail svp=차원문 부탁드립니다=portal please
@@ -2713,7 +2713,7 @@ puissance=힘=power
 puissance d\'attaque=전투력=attack power
 puissance de soins=치유량 증가=healing power
 puissance des sorts=주문력=spell power
-puissance fluctuante=변신의 힘=shifting power
+puissance fluctuante=힘의 전환=shifting power
 puissant=강력한=powerful
 puits d'âme=영혼의 샘=soulwell
 puits de lumière=빛샘=lightwell
@@ -3014,7 +3014,7 @@ s'échapper=탈출=escape
 sa=그의=his/her
 sac=가방=bag
 sacrifice=희생=sacrifice
-sacrifice démoniaque=악의 제물=demonic sacrifice
+sacrifice démoniaque=악마의 제물=demonic sacrifice
 sacré=신성=holy
 sacs=가방=bags
 sacs pleins=가방 꽉 참=bags full
@@ -3404,7 +3404,7 @@ tp pour=~로 순간이동=port to
 tp stp=순간이동 부탁=port please
 traduire=번역=translate
 trait de choc=충격포=concussive shot
-trait de feu=화염 작열=fire blast
+trait de feu=화염 작렬=fire blast
 trait de l'ombre=어둠의 화살=shadow bolt
 trait provocateur=견제 사격=distracting shot
 trajet aérien=비행 경로=flight path
@@ -3670,7 +3670,7 @@ zut=헐=damn
 échelle=규모=scale
 échine-de-fer=무쇠가시(희귀 몹)=ironspine
 écho=메아리=echo
-éclair de givrefeu=얼음불꽃 화살=frostfire bolt
+éclair de givrefeu=냉기화염 화살=frostfire bolt
 éclair déconcertant=교란의 섬광=confounding flash
 éclaireur=정찰병=scout
 éclat=결정=shard

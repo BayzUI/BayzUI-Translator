@@ -152,37 +152,6 @@ local function ensureWindow()
                                         activeChannelCount(), customN + collN, customN, collN, unkN, histN)
                                     return line1 .. "\n" .. line2
                                 end },
-                            { kind = "action", key = "btnToggleAuto",
-                                tone = "green",
-                                text = function()
-                                    local on = ns.db and ns.db.chat and ns.db.chat.enabled and true or false
-                                    return (L.btnToggleAutoState or "Auto-Translate: %s"):format(L[on and "stateOn" or "stateOff"] or (on and "ON" or "OFF"))
-                                end,
-                                tip = function() return L.btnToggleAutoTip end,
-                                run = function(w)
-                                    clearHistoryArmed = false
-                                    local on = not (ns.db and ns.db.chat and ns.db.chat.enabled and true or false)
-                                    if ns.OutgoingChatComposer and ns.OutgoingChatComposer.assignChatEnabled then
-                                        ns.OutgoingChatComposer.assignChatEnabled(on)
-                                    else
-                                        ns.db.chat.enabled = on
-                                    end
-                                    if w then w:Notice(L[on and "toggleOn" or "toggleOff"]) end
-                                end },
-                            { kind = "action", key = "btnQuickPhrasebook",
-                                text = function() return L.btnPhrasebook end,
-                                tip = function() return L.btnPhrasebookTip end,
-                                run = function()
-                                    clearHistoryArmed = false
-                                    if ns.TogglePhrasebook then ns.TogglePhrasebook() end
-                                end },
-                            { kind = "action", key = "btnQuickDict",
-                                text = function() return L.btnCustomDict end,
-                                tip = function() return L.btnCustomDictTip end,
-                                run = function()
-                                    clearHistoryArmed = false
-                                    if ns.ShowCustomDictionary then ns.ShowCustomDictionary() end
-                                end },
                             { kind = "action", key = "btnTestTranslate",
                                 text = function() return L.btnTestTranslate end,
                                 button = function() return L.btnTestTranslateBtn end,

@@ -312,7 +312,7 @@ Desarmar=무장 해제=Disarm
 Descarga de Escarcha=얼음 화살=Frostbolt
 Descarga de Fuego=불화살=Firebolt
 Descarga de las Sombras=어둠의 화살=Shadow Bolt
-Descarga de pirofrío=얼음불꽃 화살=Frostfire Bolt
+Descarga de pirofrío=냉기화염 화살=Frostfire Bolt
 Descarga de relámpagos=번개 화살=Lightning Bolt
 Deseo de muerte=죽음의 소원=Death Wish
 Desgarrar=분쇄=Rend
@@ -337,7 +337,7 @@ Disipar magia=마법 무효화=Dispel Magic
 Disparo Arcano=신비한 사격=Arcane Shot
 Disparo automático=자동 사격=Auto Shot
 Disparo de conmoción=충격포=Concussive Shot
-Disparo de dispersión=산탄 사격=Scatter Shot
+Disparo de dispersión=분산 사격=Scatter Shot
 Disparo de distracción=견제 사격=Distracting Shot
 Disparo de francotirador=저격=Sniper Shot
 Disparo de puntería=조준 사격=Aimed Shot
@@ -440,7 +440,7 @@ Eviscerar=절개=Eviscerate
 Evocación=환기=Evocation
 Exorcismo=퇴마술=Exorcism
 Explosión Arcana=비전 작렬=Arcane Blast
-Explosión de Fuego=화염 작열=Fire Blast
+Explosión de Fuego=화염 작렬=Fire Blast
 Explosión mental=정신 분열=Mind Blast
 Explotación=버그 악용=exploit
 Exponer armadura=약점 노출=Expose Armor
@@ -454,12 +454,12 @@ Feralas=페랄라스=Feralas
 Fingir muerte=죽은척하기=Feign Death
 Flagelo=휘둘러치기=Swipe
 Fogonazo=불기둥=Flamestrike
-Forma acuática=바다표범 변신=Aquatic Form
+Forma acuática=수중 생물 변신=Aquatic Form
 Forma de las Sombras=어둠의 형상=Shadowform
 Forma de lechúcico lunar=달빛야수 변신=Moonkin Form
 Forma de oso=곰 변신=Bear Form
 Forma de oso temible=광포한 곰 변신=Dire Bear Form
-Forma de viaje=치타 변신=Travel Form
+Forma de viaje=날쌘 동물 변신=Travel Form
 Forma felina=표범 변신=Cat Form
 Foro Blizzard=블리자드 게시판=Blizzard forum
 Fortitud=인내/체력=fortitude
@@ -467,11 +467,11 @@ Forzar cerradura=자물쇠 따기=Pick Lock
 Fragmentos estelares=별조각=Starshards
 Fuego Sagrado=신성한 불꽃=Holy Fire
 Fuego de alma=영혼의 불꽃=Soul Fire
-Fuego estelar=별빛 화살=Starfire
+Fuego estelar=별빛섬광=Starfire
 Fuego feérico=요정의 불꽃=Faerie Fire
 Fuego feérico (feral)=요정의 불꽃 (야성)=Faerie Fire (Feral)
 Fuego interno=내면의 열정=Inner Fire
-Fuego lunar=달빛 섬광=Moonfire
+Fuego lunar=달빛섬광=Moonfire
 Fuego rápido=속사=Rapid Fire
 Furia recta=정의의 격노=Righteous Fury
 GDKP=골드팟=GDKP
@@ -579,8 +579,8 @@ Invisibilidad inferior=하급 투명화=Lesser Invisibility
 Invitamos=초대합니다=we invite
 Invocar Corcel nefasto=공포마 소환=Summon Dreadsteed
 Invocar Corcel vil=지옥마 소환=Summon Felsteed
-Invocar abisario=보이드워커 소환=Summon Voidwalker
-Invocar caballo de guerra=군마 소환=Summon Warhorse
+Invocar abisario=공허방랑자 소환=Summon Voidwalker
+Invocar caballo de guerra=전투마 소환=Summon Warhorse
 Invocar destrero=군마 소환=Summon Charger
 Invocar diablillo=임프 소환=Summon Imp
 Invocar halcón=매 소환=Summon Hawk
@@ -678,7 +678,7 @@ Maldición de las lenguas=언어의 저주=Curse of Tongues
 Maldición de los elementos=원소의 저주=Curse of the Elements
 Maldición de temeridad=무모함의 저주=Curse of Recklessness
 Maldita sea.=헐=damn
-Maleficio de debilidad=무력의 주술=Hex of Weakness
+Maleficio de debilidad=약화의 사술=Hex of Weakness
 Malla=사슬=Mail
 Malla de placas=판금 갑옷=Plate Mail
 Mallorca=청지기 이그젝큐투스=Majordomo
@@ -821,7 +821,7 @@ Picadura de serpiente=독사 쐐기=Serpent Sting
 Picadura de víbora=살무사 쐐기=Viper Sting
 Piel de corteza=나무 껍질=Barkskin
 Piel de demonio=악마의 피부=Demon Skin
-Piroexplosión=불덩이 작열=Pyroblast
+Piroexplosión=불덩이 작렬=Pyroblast
 Placa=판금=plate
 Plaguelands=역병지대=Plaguelands
 Plan de contingencia=비상 대책=Contingency Plan
@@ -838,12 +838,12 @@ Por favor, ven.=와 주세요=please come
 Por favor.=음식 부탁=food please
 Por supuesto.=물론=of course
 Porrazo=기절시키기=Sap
-Portal: Cima del Trueno=차원의 문: 썬더 블러프=Portal: Thunder Bluff
-Portal: Darnassus=차원의 문: 다르나서스=Portal: Darnassus
-Portal: Entrañas=차원의 문: 언더시티=Portal: Undercity
-Portal: Forjaz=차원의 문: 아이언포지=Portal: Ironforge
-Portal: Orgrimmar=차원의 문: 오그리마=Portal: Orgrimmar
-Portal: Ventormenta=차원의 문: 스톰윈드=Portal: Stormwind
+Portal: Cima del Trueno=차원문: 썬더 블러프=Portal: Thunder Bluff
+Portal: Darnassus=차원문: 다르나서스=Portal: Darnassus
+Portal: Entrañas=차원문: 언더시티=Portal: Undercity
+Portal: Forjaz=차원문: 아이언포지=Portal: Ironforge
+Portal: Orgrimmar=차원문: 오그리마=Portal: Orgrimmar
+Portal: Ventormenta=차원문: 스톰윈드=Portal: Stormwind
 Pozo de Luz=빛샘=Lightwell
 Precio AH=경매장 시세=AH price
 Precio de la cuenta=시세 확인=price check
@@ -852,7 +852,7 @@ Premeditación=사전계획=Premeditation
 Preparación=마음가짐=Preparation
 Presencia mental=냉정=Presence of Mind
 Presteza de la Naturaleza=자연의 신속함=Nature's Swiftness
-Primal Bite=원시의 이빨=Primal Bite
+Primal Bite=원시 이빨=Primal Bite
 Princesa Huhuran=공주 후후란=Princess Huhuran
 Princesa Theradras=테라드라스 공주=Princess Theradras
 Probablemente=아마=probably
@@ -976,7 +976,7 @@ SM Catedral=붉은십자군 수도원 대성당=SM Cathedral
 SM Cementerio=붉은십자군 수도원 묘지=SM Graveyard
 SM Library=붉은십자군 수도원 도서관=SM Library
 Sacrificio=희생=Sacrifice
-Sacrificio demoníaco=악의 제물=Demonic Sacrifice
+Sacrificio demoníaco=악마의 제물=Demonic Sacrifice
 Sacrificio oscuro=어둠의 희생=Dark Sacrifice
 Sal de aquí=나와=come out
 Salir=간다=leaving
@@ -1025,7 +1025,7 @@ Shadowforge llave=어둠괴철로 열쇠=shadowforge key
 Shard=결정=shard
 Shards=결정/조각=shards
 Shazzrah=샤즈라=Shazzrah
-Shifting Power=변신의 힘=Shifting Power
+Shifting Power=힘의 전환=Shifting Power
 Siento que se siente bien.=느껴진다=feels
 Sigilo=은신=Stealth
 Signet=인장 반지=signet
@@ -1121,7 +1121,7 @@ Tortura mental=정신의 채찍=Mind Flay
 Trabazón con la Naturaleza=자연의 손아귀=Nature's Grasp
 Tradición de bestias=야수 연구=Beast Lore
 Traigan alfombras=재료 지참=bring mats
-Trampa congelante=얼음의 덫=Freezing Trap
+Trampa congelante=빙결 덫=Freezing Trap
 Trampa de escarcha=냉기의 덫=Frost Trap
 Trampa de inmolación=제물의 덫=Immolation Trap
 Trampa explosiva=폭발의 덫=Explosive Trap
@@ -1155,7 +1155,7 @@ Tótem de resistencia a la Escarcha=냉기 저항 토템=Frost Resistance Totem
 Tótem de resistencia a la Naturaleza=자연 저항 토템=Nature Resistance Totem
 Tótem de resistencia al Fuego=화염 저항 토템=Fire Resistance Totem
 Tótem de tremor=진동의 토템=Tremor Totem
-Tótem derribador=마법정화 토템=Grounding Totem
+Tótem derribador=마법흡수 토템=Grounding Totem
 Tú.=너=you
 UBRS=검은바위 첨탑 상층=UBRS
 Uldaman=울다만=Uldaman

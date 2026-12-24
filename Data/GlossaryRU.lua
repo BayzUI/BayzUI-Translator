@@ -13,9 +13,9 @@ D2=던전 세트 2=dungeon set 2
 Discord=디스코드=Discord
 ID рейда=귀속 ID=raid ID
 P.S.=추신=P.S.
-Primal Bite=원시의 이빨=Primal Bite
+Primal Bite=원시 이빨=Primal Bite
 RU=러시아=RU
-Shifting Power=변신의 힘=Shifting Power
+Shifting Power=힘의 전환=Shifting Power
 T0=던전 세트(T0)=tier 0
 T0.5=던전 세트 2(T0.5)=tier 0.5
 T1=T1 세트=T1
@@ -357,7 +357,7 @@ XD=ㅋㅋ=XD
 вода=물=water
 вода мага=마법사 물=mage water
 водичка=물=water
-Водный облик=바다표범 변신=Aquatic Form
+Водный облик=수중 생물 변신=Aquatic Form
 Водный щит=물의 보호막=Water Shield
 воды=물=water
 воды пожалуйста=물 부탁=water please
@@ -623,14 +623,14 @@ XD=ㅋㅋ=XD
 девушка=누나(여성)=girl
 девушки=여성 유저=girls
 девушки-игроки=여성 유저=female players
-Дезориентирующий выстрел=산탄 사격=Scatter Shot
+Дезориентирующий выстрел=분산 사격=Scatter Shot
 делаем=하는 중=doing
 делать=하다=do
 делёж=분배=split
 делёж золота=골드 분배=gold split
 демо=악마 흑마=demonology
 Демонический доспех=악마의 갑옷=Demon Armor
-Демоническое жертвоприношение=악의 제물=Demonic Sacrifice
+Демоническое жертвоприношение=악마의 제물=Demonic Sacrifice
 демонология=악마 특성=demonology
 Деморализующий крик=사기의 외침=Demoralizing Shout
 день=오후=afternoon
@@ -843,7 +843,7 @@ XD=ㅋㅋ=XD
 замедление=감속=slow
 Замедленное падение=저속 낙하=Slow Fall
 замедляющий=이동 방해=movement impairing
-Замораживающая ловушка=얼음의 덫=Freezing Trap
+Замораживающая ловушка=빙결 덫=Freezing Trap
 занят=시간 없어=busy
 запад=서쪽=west
 западные чумные земли=서부 역병지대=Western Plaguelands
@@ -882,7 +882,7 @@ XD=ㅋㅋ=XD
 Защита от темной магии=어둠의 보호=Shadow Protection
 защищает=보호=protects
 Звездные осколки=별조각=Starshards
-Звездный огонь=별빛 화살=Starfire
+Звездный огонь=별빛섬광=Starfire
 Звериный глаз=야수의 눈=Eyes of the Beast
 Звериный гнев=야수의 격노=Bestial Wrath
 Звериный рывок=야성의 돌진=Feral Charge
@@ -1301,7 +1301,7 @@ XD=ㅋㅋ=XD
 лс=귓말=whisper
 лук=활=bow
 Лунная поляна=달의 숲=Moonglade
-Лунный огонь=달빛 섬광=Moonfire
+Лунный огонь=달빛섬광=Moonfire
 луноткань=달빛매듭 천=mooncloth
 лут=전리품=loot
 лучше=더 좋은=better
@@ -1677,7 +1677,7 @@ XD=ㅋㅋ=XD
 обездвиживание=속박=root
 обезьяны=원숭이=monkey
 оберег=수호물=ward
-Обессиливающий сглаз=무력의 주술=Hex of Weakness
+Обессиливающий сглаз=약화의 사술=Hex of Weakness
 Обжигающая ловушка=제물의 덫=Immolation Trap
 Облик кошки=표범 변신=Cat Form
 Облик лунного совуха=달빛야수 변신=Moonkin Form
@@ -1704,12 +1704,12 @@ XD=ㅋㅋ=XD
 оглушение=기절=stun
 оглушения=기절=stuns
 Оглушить=강타=Bash
-Огненная глыба=불덩이 작열=Pyroblast
+Огненная глыба=불덩이 작렬=Pyroblast
 Огненная пропасть=성난불길 협곡=Ragefire Chasm
 Огненная стрела=불화살=Firebolt
 огненное оружие=불꽃 마부=fiery weapon
 огненные недра=화산 심장부=Molten Core
-Огненный взрыв=화염 작열=Fire Blast
+Огненный взрыв=화염 작렬=Fire Blast
 Огненный ливень=불의 비=Rain of Fire
 Огненный столб=불기둥=Flamestrike
 Огненный шар=화염구=Fireball
@@ -2034,12 +2034,12 @@ XD=ㅋㅋ=XD
 порт=순간이동=port
 портал=차원문=portal
 портал в=~행 차원문=portal to
-Портал в Громовой Утес=차원의 문: 썬더 블러프=Portal: Thunder Bluff
-Портал в Дарнасс=차원의 문: 다르나서스=Portal: Darnassus
-Портал в Оргриммар=차원의 문: 오그리마=Portal: Orgrimmar
-Портал в Подгород=차원의 문: 언더시티=Portal: Undercity
-Портал в Стальгорн=차원의 문: 아이언포지=Portal: Ironforge
-Портал в Штормград=차원의 문: 스톰윈드=Portal: Stormwind
+Портал в Громовой Утес=차원문: 썬더 블러프=Portal: Thunder Bluff
+Портал в Дарнасс=차원문: 다르나서스=Portal: Darnassus
+Портал в Оргриммар=차원문: 오그리마=Portal: Orgrimmar
+Портал в Подгород=차원문: 언더시티=Portal: Undercity
+Портал в Стальгорн=차원문: 아이언포지=Portal: Ironforge
+Портал в Штормград=차원문: 스톰윈드=Portal: Stormwind
 портал мага=마법사 차원문=mage portal
 портал пожалуйста=순간이동 부탁=port please
 порталы=순간이동=portals
@@ -2062,7 +2062,7 @@ XD=ㅋㅋ=XD
 Похищение жизни=생명력 흡수=Drain Life
 Похищение маны=마나 흡수=Drain Mana
 поход по заданиям=퀘스트 목적 진행=quest run
-Походный облик=치타 변신=Travel Form
+Походный облик=날쌘 동물 변신=Travel Form
 почему=왜=why
 почётное убийство=명예 처치=honorable kill
 почётные убийства=명예 처치=honorable kills
@@ -2134,8 +2134,8 @@ XD=ㅋㅋ=XD
 Призрачный удар=그림자 일격=Ghostly Strike
 призыв=소환=summon
 Призыв беса=임프 소환=Summon Imp
-Призыв боевого коня=군마 소환=Summon Warhorse
-Призыв демона Бездны=보이드워커 소환=Summon Voidwalker
+Призыв боевого коня=전투마 소환=Summon Warhorse
+Призыв демона Бездны=공허방랑자 소환=Summon Voidwalker
 Призыв инкуба=인큐버스 소환=Summon Incubus
 Призыв к оружию=전투 준비=Call to Arms
 призыв камнем=집결의 돌 소환=stone summon
@@ -2639,7 +2639,7 @@ XD=ㅋㅋ=XD
 Стратхольм: живая сторона=스트라솔름 살아있는 구역=Stratholme Live
 Стратхольм: нежить=스트라솔름 언데드 구역=Stratholme Undead
 Страх=공포=Fear
-Стрела ледяного огня=얼음불꽃 화살=Frostfire Bolt
+Стрела ледяного огня=냉기화염 화살=Frostfire Bolt
 Стрела Тьмы=어둠의 화살=Shadow Bolt
 стрелы=화살=arrows
 стрельба=사격 특성=marksmanship
@@ -2744,7 +2744,7 @@ XD=ㅋㅋ=XD
 тот же=같은=same
 тотем=토템=totem
 Тотем безветрия=평온의 토템=Tranquil Air Totem
-Тотем заземления=마법정화 토템=Grounding Totem
+Тотем заземления=마법흡수 토템=Grounding Totem
 Тотем источника маны=마나샘 토템=Mana Spring Totem
 Тотем исцеляющего потока=치유의 토템=Healing Stream Totem
 Тотем каменного когтя=돌발톱 토템=Stoneclaw Totem

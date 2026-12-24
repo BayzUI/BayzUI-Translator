@@ -73,7 +73,7 @@ r=주사위=roll
 roll=주사위=roll
 roll了=주사위 굴렸어=rolled
 roll点=주사위 굴리기=roll
-Shifting Power=변신의 힘=Shifting Power
+Shifting Power=힘의 전환=Shifting Power
 sm=주술사=Shaman
 ss=흑마법사=Warlock
 來1補=힐러 1명 구함=need 1 healer
@@ -361,13 +361,13 @@ zul=줄파락=Zul'Farrak
 傳送：雷霆崖=순간이동: 썬더 블러프=Teleport: Thunder Bluff
 傳送到=~로 순간이동=port to
 传送门=차원문=portal
-傳送門：奧格瑪=차원의 문: 오그리마=Portal: Orgrimmar
-传送门：奥格瑞玛=차원의 문: 오그리마=Portal: Orgrimmar
-傳送門：幽暗城=차원의 문: 언더시티=Portal: Undercity
-傳送門：暴風城=차원의 문: 스톰윈드=Portal: Stormwind
-傳送門：達納蘇斯=차원의 문: 다르나서스=Portal: Darnassus
-傳送門：鐵爐堡=차원의 문: 아이언포지=Portal: Ironforge
-傳送門：雷霆崖=차원의 문: 썬더 블러프=Portal: Thunder Bluff
+傳送門：奧格瑪=차원문: 오그리마=Portal: Orgrimmar
+传送门：奥格瑞玛=차원문: 오그리마=Portal: Orgrimmar
+傳送門：幽暗城=차원문: 언더시티=Portal: Undercity
+傳送門：暴風城=차원문: 스톰윈드=Portal: Stormwind
+傳送門：達納蘇斯=차원문: 다르나서스=Portal: Darnassus
+傳送門：鐵爐堡=차원문: 아이언포지=Portal: Ironforge
+傳送門：雷霆崖=차원문: 썬더 블러프=Portal: Thunder Bluff
 傷害=피해=damage
 伺服器=서버=realm
 伺服器時間=서버 시간=server time
@@ -480,7 +480,7 @@ zul=줄파락=Zul'Farrak
 农场=농장=farm
 冬泉=여명의 설원=Winterspring
 冬泉谷=여명의 설원=Winterspring
-冰凍陷阱=얼음의 덫=Freezing Trap
+冰凍陷阱=빙결 덫=Freezing Trap
 冰封武器=냉기의 무기=Frostbrand Weapon
 冰抗=냉기 저항=frost resistance
 冰枪术=얼음창=Ice Lance
@@ -606,7 +606,7 @@ zul=줄파락=Zul'Farrak
 副本分配=던전 분배=loot rules
 副本門口=던전 입구=dungeon entrance
 割伤=가르기=Lacerate
-割碎=원시의 이빨=Primal Bite
+割碎=원시 이빨=Primal Bite
 割裂=파열=Rupture
 力=힘=strength
 力量=힘=might/strength
@@ -715,7 +715,7 @@ zul=줄파락=Zul'Farrak
 召喚=소환=summon
 召喚中=소환 중=summoning
 召喚儀式=소환 의식=Ritual of Summoning
-召唤军马=군마 소환=Summon Warhorse
+召唤军马=전투마 소환=Summon Warhorse
 召喚地獄戰馬=지옥마 소환=Summon Felsteed
 召喚地獄獵犬=지옥사냥개 소환=Summon Felhunter
 召唤夜魔=인큐버스 소환=Summon Incubus
@@ -723,10 +723,10 @@ zul=줄파락=Zul'Farrak
 召喚小鬼=임프 소환=Summon Imp
 召唤师=소환해 줄 사람=summoner
 召喚恐懼戰馬=공포마 소환=Summon Dreadsteed
-召喚戰馬=군마 소환=Summon Warhorse
+召喚戰馬=전투마 소환=Summon Warhorse
 召喚夢魔=인큐버스 소환=Summon Incubus
 召喚獵鷹=매 소환=Summon Hawk
-召喚虛空行者=보이드워커 소환=Summon Voidwalker
+召喚虛空行者=공허방랑자 소환=Summon Voidwalker
 召唤雄鹰=매 소환=Summon Hawk
 召喚魅魔=서큐버스 소환=Summon Succubus
 召回圖騰=토템의 귀환=Totemic Recall
@@ -1343,7 +1343,7 @@ zul=줄파락=Zul'Farrak
 惡魔支配=마의 지배=Fel Domination
 恶魔术=악마 흑마법사=demonology warlock
 惡魔毀滅術=악마 파괴 흑마=SM/Ruin warlock
-惡魔犧牲=악의 제물=Demonic Sacrifice
+惡魔犧牲=악마의 제물=Demonic Sacrifice
 惡魔皮膚=악마의 피부=Demon Skin
 悄悄地请客=초대 원하면 귓말 주세요=whisper for an invite
 悲傷沼澤=슬픔의 늪=Swamp of Sorrows
@@ -1650,7 +1650,7 @@ zul=줄파락=Zul'Farrak
 新玩家=신규 유저=new players
 方法=방법=method
 旅店=여관=inn
-旅行形態=치타 변신=Travel Form
+旅行形態=날쌘 동물 변신=Travel Form
 旋风斩=소용돌이=Whirlwind
 族長之廳=영주의 전당=The Hall of Thanes
 旗=깃발=flag
@@ -1690,7 +1690,7 @@ zul=줄파락=Zul'Farrak
 星期四/星期天=목요일/일요일=Thursday/Sunday
 星期天=일요일=Sunday
 星期日=일요일=Sunday
-星火術=별빛 화살=Starfire
+星火術=별빛섬광=Starfire
 星界傳送=영혼의 귀환=Astral Recall
 星辰碎片=별조각=Starshards
 昨天=어제=yesterday
@@ -1755,7 +1755,7 @@ zul=줄파락=Zul'Farrak
 月光林地=달의 숲=Moonglade
 月卡=월 정액권=monthly subscription
 月布=달빛매듭 천=mooncloth
-月火術=달빛 섬광=Moonfire
+月火術=달빛섬광=Moonfire
 月牙钥匙=초승달 열쇠=crescent key
 有=있다=have
 有CD=귀속됨=saved
@@ -1851,7 +1851,7 @@ zul=줄파락=Zul'Farrak
 樹=나무(회복 드루이드)=tree
 樹皮術=나무 껍질=Barkskin
 核心=핵심 멤버=core
-根基圖騰=마법정화 토템=Grounding Totem
+根基圖騰=마법흡수 토템=Grounding Totem
 格擋=방패 막기=block
 格羅姆之血=그롬의 피=gromsblood
 梦叶草=꿈풀=dreamfoil
@@ -1931,7 +1931,7 @@ zul=줄파락=Zul'Farrak
 水之护盾=물의 보호막=Water Shield
 水之盾=물의 보호막=Water Shield
 水之精華=물의 정수=essence of water
-水棲形態=바다표범 변신=Aquatic Form
+水棲形態=수중 생물 변신=Aquatic Form
 永望鎮=눈망루 마을=Everlook
 永遠=항상=always
 求=구함/부탁=looking for
@@ -2072,7 +2072,7 @@ zul=줄파락=Zul'Farrak
 火焰=화염=fire
 火焰之盾=화염 보호막=Fire Shield
 火焰之雨=불의 비=Rain of Fire
-火焰衝擊=화염 작열=Fire Blast
+火焰衝擊=화염 작렬=Fire Blast
 火焰抗性=화염 저항=fire resistance
 火焰抗性光環=화염 저항의 오라=Fire Resistance Aura
 火焰新星=불꽃 회오리=Fire Nova
@@ -2103,7 +2103,7 @@ zul=줄파락=Zul'Farrak
 灼熱峽谷=이글거리는 협곡=Searing Gorge
 灾难=대격변=Cataclysm
 爐石=귀환석=hearthstone
-炎爆術=불덩이 작열=Pyroblast
+炎爆術=불덩이 작렬=Pyroblast
 點=클릭=click
 點交易=거래 클릭=open trade
 點門=소환진 클릭=click the portal
@@ -2627,7 +2627,7 @@ zul=줄파락=Zul'Farrak
 藏宝海湾传送=무법항 순간이동=Booty Bay teleport
 虔诚光环=기원의 오라=Devotion Aura
 虛弱之觸=무력의 손길=Touch of Weakness
-虛弱妖術=무력의 주술=Hex of Weakness
+虛弱妖術=약화의 사술=Hex of Weakness
 虛弱詛咒=무력화 저주=Curse of Weakness
 蟲群=곤충 떼=Insect Swarm
 蠍尾獅釘刺=비룡 쐐기=Wyvern Sting
@@ -3115,8 +3115,8 @@ zul=줄파락=Zul'Farrak
 震擊騎=신성 충격 성기사=shockadin
 震荡射击=충격포=Concussive Shot
 震荡猛击=충격의 일격=Concussion Blow
-霜火之箭=얼음불꽃 화살=Frostfire Bolt
-霜火箭=얼음불꽃 화살=Frostfire Bolt
+霜火之箭=냉기화염 화살=Frostfire Bolt
+霜火箭=냉기화염 화살=Frostfire Bolt
 霜甲術=냉기 갑옷=Frost Armor
 霰彈槍=샷건(총)=shotgun
 青铜=청동=bronze
@@ -3175,7 +3175,7 @@ zul=줄파락=Zul'Farrak
 马拉顿=마라우돈=Maraudon
 驯服野兽=야수 길들이기=Tame Beast
 驅散=해제=dispel
-驱散射击=산탄 사격=Scatter Shot
+驱散射击=분산 사격=Scatter Shot
 驱散魔法=마법 무효화=Dispel Magic
 驱毒术=독 해제=Abolish Poison
 驱邪术=퇴마술=Exorcism

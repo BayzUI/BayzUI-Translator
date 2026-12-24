@@ -1,6 +1,6 @@
 {
   "addon": "BayzUI-Translator",
   "project_id": 1733319,
-  "interface": "16001",
+  "interface": "16001, 16002",
   "game_version": "1.60.1"
 }

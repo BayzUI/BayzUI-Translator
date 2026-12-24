@@ -387,7 +387,7 @@ ZGバフ=줄구룹 버프=ZG buff
 アクティブ=활발한=active
 アグロ=어그로=aggro
 アゴニーの呪い=고통의 저주=Curse of Agony
-アザラシの変身=바다표범 변신=Aquatic Form
+アザラシの変身=수중 생물 변신=Aquatic Form
 アザロース=아제로스=Azeroth
 アストラナー=아스트라나르=Astranaar
 アスペクト=상=aspect
@@ -896,7 +896,7 @@ ZGバフ=줄구룹 버프=ZG buff
 チョーカー=목걸이=choker
 チリ=느긋한=chill
 チルウィンドキャンプ=서늘바람 야영지=Chillwind Camp
-チーターの変身=치타 변신=Travel Form
+チーターの変身=날쌘 동물 변신=Travel Form
 チーターの相=치타의 상=Aspect of the Cheetah
 チームメイト=파티원=teammate
 ツイッター=수고=gj
@@ -1266,7 +1266,7 @@ ZGバフ=줄구룹 버프=ZG buff
 ホールド=대기=hold
 ボア=멧돼지=boar
 ボイス=음성 채팅=voice
-ボイドウォーカーを召喚=보이드워커 소환=Summon Voidwalker
+ボイドウォーカーを召喚=공허방랑자 소환=Summon Voidwalker
 ボウ=활=bow
 ボウル=그릇=bowl
 ボエ=착용 시 귀속=BoE
@@ -1284,7 +1284,7 @@ ZGバフ=줄구룹 버프=ZG buff
 ポムピロ=냉정 불덩이 폭발=PoM pyro
 ポーション=물약=potion
 ポータル=차원문=portal
-ポータル：アイアンフォージ=차원의 문: 아이언포지=Portal: Ironforge
+ポータル：アイアンフォージ=차원문: 아이언포지=Portal: Ironforge
 ポータルへ=~행 차원문=portal to
 ポータルをクリック=소환진 클릭=click the portal
 ポータルマイジ=차원문 열어줄 사람=portal mage
@@ -1652,7 +1652,7 @@ ZGバフ=줄구룹 버프=ZG buff
 再始動=재시작 중=restarting
 再招待状=재초대=reinvite
 再生=소생=Renew
-軍馬召喚=군마 소환=Summon Warhorse
+軍馬召喚=전투마 소환=Summon Warhorse
 農作農業=파밍 중=farming
 農場へ=파밍하다=to farm
 冬の春=여명의 설원=Winterspring
@@ -1673,7 +1673,7 @@ ZGバフ=줄구룹 버프=ZG buff
 冷気耐性のオーラ=냉기 저항의 오라=Frost Resistance Aura
 冷気耐性のトーテム=냉기 저항 토템=Frost Resistance Totem
 冷血=냉혈=Cold Blood
-凍結の罠=얼음의 덫=Freezing Trap
+凍結の罠=빙결 덫=Freezing Trap
 準備=마음가짐=Preparation
 準備が整ったチェック=준비 확인=ready check
 準備が整っている=준비됐어?=are you ready
@@ -1727,7 +1727,7 @@ ZGバフ=줄구룹 버프=ZG buff
 協議会について=협의회=council
 卑劣な襲撃=비열한 습격=Cheap Shot
 厚手の革=두꺼운 가죽=thick leather
-原始の噛みつき=원시의 이빨=Primal Bite
+原始の噛みつき=원시 이빨=Primal Bite
 参加したい人=같이 할 사람=anyone want to join
 参加する=가입하다=to join
 参加する人=같이 하실 분=anyone join
@@ -1830,7 +1830,7 @@ ZGバフ=줄구룹 버프=ZG buff
 売ってます=팝니다=selling
 売ります=팝니다=want to sell
 売る=팔다=sell
-変化の力=변신의 힘=Shifting Power
+変化の力=힘의 전환=Shifting Power
 変更点=변경=change
 変身術=변이=Polymorph
 復活の病気=부활 후유증=resurrection sickness
@@ -1853,7 +1853,7 @@ ZGバフ=줄구룹 버프=ZG buff
 大聖堂=대성당=cathedral
 大地の力のトーテム=대지력 토템=Strength of Earth Totem
 大歓迎=대환영=very welcome
-大火炎弾=불덩이 작열=Pyroblast
+大火炎弾=불덩이 작렬=Pyroblast
 大量出血=과다출혈=Hemorrhage
 天然の鎧=무쇠 가죽=Natural Armor
 夫婦分=몇 분=a couple minutes
@@ -2007,7 +2007,7 @@ ZGバフ=줄구룹 버프=ZG buff
 悔い改め=회개=Penance
 悪いです=나쁜=bad
 悪いハンター=초보 사냥꾼(조롱)=bad hunter
-悪魔の生贄=악의 제물=Demonic Sacrifice
+悪魔の生贄=악마의 제물=Demonic Sacrifice
 悪魔の皮膚=악마의 피부=Demon Skin
 悪魔の鎧=악마의 갑옷=Demon Armor
 悪魔学=악마 특성=demonology
@@ -2096,7 +2096,7 @@ ZGバフ=줄구룹 버프=ZG buff
 救いの祝福=구원의 축복=Blessing of Salvation
 救いの祝福を必要として下さい=구원의 축복 부탁=need Blessing of Salvation
 散開して=흩어지세요=spread out
-散弾射撃=산탄 사격=Scatter Shot
+散弾射撃=분산 사격=Scatter Shot
 数 数=적다=few
 料理の調理=요리=cooking
 新しいサーバー=신규 서버=new server
@@ -2142,7 +2142,7 @@ ZGバフ=줄구룹 버프=ZG buff
 明日の仕事=내일 출근=work tomorrow
 明晰の兆し=청명의 전조=Omen of Clarity
 星の欠片=별조각=Starshards
-星の炎=별빛 화살=Starfire
+星の炎=별빛섬광=Starfire
 昨日=어제=yesterday
 昼過ぎの午後=오후=afternoon
 闇の保護=어둠의 수호=Shadowguard
@@ -2175,7 +2175,7 @@ ZGバフ=줄구룹 버프=ZG buff
 最高のオファー=최고 제시 가격=best offer
 最高レベル=만렙=max level
 月 月 日=달=month
-月の炎=달빛 섬광=Moonfire
+月の炎=달빛섬광=Moonfire
 月をcc=달 징표에 군중 제어=crowd control moon
 月曜日(祝日)=월요일=Monday
 望まない=필요 없어=don't want
@@ -2195,11 +2195,11 @@ ZGバフ=줄구룹 버프=ZG buff
 夢の星=꿈풀=dreamfoil
 楽しい=재밌다=fun
 楽しみ方=재밌다=fun
-次元の門：アンダーシティ=차원의 문: 언더시티=Portal: Undercity
-次元の門：オーグリマー=차원의 문: 오그리마=Portal: Orgrimmar
-次元の門：サンダーブラフ=차원의 문: 썬더 블러프=Portal: Thunder Bluff
-次元の門：ストームウィンド=차원의 문: 스톰윈드=Portal: Stormwind
-次元の門：ダルナッソス=차원의 문: 다르나서스=Portal: Darnassus
+次元の門：アンダーシティ=차원문: 언더시티=Portal: Undercity
+次元の門：オーグリマー=차원문: 오그리마=Portal: Orgrimmar
+次元の門：サンダーブラフ=차원문: 썬더 블러프=Portal: Thunder Bluff
+次元の門：ストームウィンド=차원문: 스톰윈드=Portal: Stormwind
+次元の門：ダルナッソス=차원문: 다르나서스=Portal: Darnassus
 欲しい=원해요=I want
 歓迎=환영=welcome
 歓迎の背部=다시 온 걸 환영=welcome back
@@ -2243,7 +2243,7 @@ ZGバフ=줄구룹 버프=ZG buff
 水曜日=수요일=Wednesday
 氷の槍=얼음창=Ice Lance
 氷塊=얼음 방패=Ice Block
-氷炎の矢=얼음불꽃 화살=Frostfire Bolt
+氷炎の矢=냉기화염 화살=Frostfire Bolt
 永遠の息吹=영원의 숨결=Unending Breath
 汚染された血=얼룩진 피=Tainted Blood
 沈んだ神殿=아탈학카르 신전=Sunken Temple
@@ -2275,7 +2275,7 @@ ZGバフ=줄구룹 버프=ZG buff
 火炎=화염=fire
 火炎の守り=화염계 수호=Fire Ward
 火炎メイジ=화염 마법사=fire mage
-火炎衝撃=화염 작열=Fire Blast
+火炎衝撃=화염 작렬=Fire Blast
 火炎爆発=불꽃 회오리=Fire Nova
 火炎爆発のトーテム=불꽃 회오리 토템=Fire Nova Totem
 灼熱感=불타는 고통=Searing Pain
@@ -2557,7 +2557,7 @@ ZGバフ=줄구룹 버프=ZG buff
 行動妨害=군중 제어=crowd control
 行動阻害=군중 제어=crowd control
 行程=끝=done
-衰弱の呪い=무력의 주술=Hex of Weakness
+衰弱の呪い=약화의 사술=Hex of Weakness
 衰弱の接触=무력의 손길=Touch of Weakness
 襲撃=찢어발기기=Ravage
 裁きのハンマー=심판의 망치=Hammer of Justice
@@ -2645,7 +2645,7 @@ ZGバフ=줄구룹 버프=ZG buff
 速度の操業=빠른 런=speed run
 遅くなる=천천히 해=take it slow
 遺伝子の健康=생명력 회복=regen health
-避雷のトーテム=마법정화 토템=Grounding Totem
+避雷のトーテム=마법흡수 토템=Grounding Totem
 邪悪な一撃=사악한 일격=Sinister Strike
 郵送料込み=우편 포함=mail included
 部位ごとの最適装備=최고 장비(BiS)=best in slot
