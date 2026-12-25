@@ -25,7 +25,7 @@ ns.UIKit:BindEvents(bootFrame, {
             return
         end
         if type(BayzUI_TranslatorDB) ~= "table" then
-            BayzUI_TranslatorDB = {}
+            BayzUI_TranslatorDB = { firstLayout = 1 }
         end
         local rawDB = BayzUI_TranslatorDB
         if rawDB.dbVersion == 1 then

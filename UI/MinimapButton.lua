@@ -42,7 +42,7 @@ function MinimapLauncherButton.updateWidgetAnchorPosition()
     local isFree = mm and mm.freeX and mm.freeY
     local isDocked = mm and mm.docked == true
     if not isFree and not isDocked and gp and gp.PlaceLauncherDefault then
-        gp.PlaceLauncherDefault(button)
+        gp.PlaceLauncherDefault(button, ns.db and ns.db.firstLayout)
         return
     end
     if gp and gp.MarkLauncherCustom then gp.MarkLauncherCustom(button) end
