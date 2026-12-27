@@ -222,3 +222,7 @@ ns.OnLogin = function()
     if prevLogin then prevLogin() end
     pcall(ns.UpdateMinimapButton)
 end
+
+function _G.BayzUI_Translator_OnAddonCompartmentClick(_, mouse)
+    if mouse == "RightButton" and ns.ShowUnknownChat then ns.ShowUnknownChat() else ns.ToggleOptions() end
+end
