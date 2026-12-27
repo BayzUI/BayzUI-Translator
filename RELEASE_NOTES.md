@@ -1,7 +1,7 @@
-# v1.0.7
+# v1.0.8
 
 ### 한국어
-- 수정: 게임이 숨긴 이름을 공용 기능이 확인할 때 오류가 날 수 있던 곳을 고쳤습니다.
+- 수정: 미니맵의 애드온 목록에서 눌러도 창이 열리지 않던 문제를 고쳤습니다.
 
 ### English
-- Fixed: the shared features could raise an error when checking a name the game keeps hidden.
+- Fixed: clicking the addon in the minimap addon list did nothing.
