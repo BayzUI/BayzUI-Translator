@@ -1,7 +1,7 @@
-# v1.0.8
+# v1.0.9
 
 ### 한국어
-- 수정: 미니맵의 애드온 목록에서 눌러도 창이 열리지 않던 문제를 고쳤습니다.
+- 데이터: 번역하지 못하던 영어 채팅 단어와 줄임말을 60개 넘게 추가했습니다.
 
 ### English
-- Fixed: clicking the addon in the minimap addon list did nothing.
+- Data: added more than 60 English chat words and abbreviations that could not be translated before.
