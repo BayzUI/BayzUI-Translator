@@ -7374,6 +7374,84 @@ vse=모두=everyone
 woke=잠에서 깼다=woke up
 xdd=ㅋㅋ=laughing
 zag zag=알겠습니다=understood
+spellblast=주문 작렬=spellblasting
+stat=능력치=stat
+sells=판매함=sells
+openings=빈자리=openings
+agil=민첩=agility
+barrows=지하 심굴=Barrow Deeps
+jett=로구스 제트=Lorgus Jett
+lorgus jett=로구스 제트=Lorgus Jett
+skins=가죽=skins
+sphealing=주문력/치유량=spell power and healing
+fights=전투=fights
+addiction=중독=addiction
+christmas=크리스마스=Christmas
+merry christmas=메리 크리스마스=merry Christmas
+merry=즐거운=merry
+gamer=게이머=gamer
+grief=일부러 방해=grief
+clanker=깡통 로봇=clanker
+mighty=강력한=mighty
+bops=보호의 축복/획득 시 귀속=blessing of protection/bind on pickup
+spellpower=주문력=spell power
+actual=실제=actual
+blasting=폭파/작렬=blasting
+bloods=피=blood
+considerable=상당한=considerable
+disgusting=역겨운=disgusting
+margin=차이/이윤=margin
+marshal=사령관=marshal
+pvpers=PvP 하는 사람=PvP players
+savings=절약/저축=savings
+setup=준비/구성=setup
+commission=제작 수수료=commission
+consumed=소모됨=consumed
+doom=파멸=doom
+femboy=여성스러운 남자=femboy
+includes=포함=includes
+insight-revelation-recovery=통찰-계시-회복=insight-revelation-recovery
+revalations=계시=revelation
+revelations=계시=revelation
+invidiual=개별=individual
+individual=개별=individual
+needit=필요함=need it
+non=비(아님)=non
+picklock=자물쇠 따기=lockpicking
+shifty=수상한=shifty
+tour=순회=tour
+unholy=부정한=unholy
+uwu=(귀여운 표정)=uwu
+winter's=겨울의=winter's
+aca=여기=here
+accepting=받는 중=accepting
+aiming=노리는 중=aiming
+alike=비슷한=alike
+boes=착용 시 귀속 아이템=bind on equip items
+brac=손목=bracers
+comms=음성 대화=voice comms
+cracking=깨는 중=cracking
+curses=저주=curses
+custom=맞춤=custom
+defender's=수호자의=defender's
+donating=기부 중=donating
+gearchecking=장비 확인=gear checking
+gearcheck=장비 확인=gear check
+ghostmaw=유령아귀=Ghostmaw
+joy=기쁨=joy
+komuk=웃긴=funny
+lifestealing=생명력 흡수=lifestealing
+molde=틀=mold
+movespeed=이동 속도=movement speed
+neck's=목걸이=neck
+pre-raid=공격대 전 단계=pre-raid
+premades=미리 짠 파티=premade groups
+queues=대기열=queues
+quiera=원하는=wants
+rely=의지하다=rely
+trans=트랜스젠더/변환=trans/transmute
+uber=매우/태워주기=uber
+whether=~인지=whether
 ]=]
 
 ns.RecruitmentWords = {
